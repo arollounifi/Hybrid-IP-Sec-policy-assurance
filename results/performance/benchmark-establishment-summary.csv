@@ -1,0 +1,7 @@
+condition,profile,attempts,success,failed,timeout,missing,median_ms,p95_ms,complete_success_logs,median_ike_bytes,ike_retries_in_success_logs,attempts_with_notes
+baseline,classical,100,100,0,0,0,243.145,433.862,100,4427.0,0,0
+baseline,hybrid,100,100,0,0,0,260.571,464.686,100,6926.0,0,0
+delay50,classical,100,100,0,0,0,467.932,810.745,100,4427.0,0,0
+delay50,hybrid,100,100,0,0,0,530.018,843.564,100,6926.0,0,0
+delay50_loss1,classical,100,100,0,0,0,445.38,841.035,100,4427.0,4,0
+delay50_loss1,hybrid,100,100,0,0,0,521.549,1598.95,100,6926.0,7,0

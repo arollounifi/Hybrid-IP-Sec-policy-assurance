@@ -1,0 +1,6 @@
+Esecuzione: 20261206-1557-59
+rw-pqc-audit-hybrid: PQC_AUDIT_HOME_PASS
+rw-pqc-audit-fallback: PQC_AUDIT_FALLBACK_PASS
+rw-pqc-audit-child-mismatch: PQC_CHILD_REKEY_MISMATCH_PASS
+generating CREATE_CHILD_SA request 3 [ N(REKEY_SA) SA No KE TSi TSr ]
+parsed CREATE_CHILD_SA response 3 [ N(NO_PROP) ]

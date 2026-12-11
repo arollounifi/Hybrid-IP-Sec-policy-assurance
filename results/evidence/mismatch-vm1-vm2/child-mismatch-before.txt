@@ -1,0 +1,11 @@
+hybrid: #4, ESTABLISHED, IKEv2, bd8bc250b0559088_i* a448fdcacd39a1e4_r
+  local  'CN=vm1' @ 192.168.100.11[4500]
+  remote 'CN=vm2' @ 192.168.100.12[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/CURVE_25519/KE1_ML_KEM_768
+  established 0s ago, rekeying in 14065s
+  hybrid-child: #9, reqid 1, INSTALLED, TUNNEL, ESP:AES_GCM_16-256
+    installed 0s ago, rekeying in 3328s, expires in 3960s
+    in  cbb90d80,      0 bytes,     0 packets
+    out c5eb4883,      0 bytes,     0 packets
+    local  192.168.100.11/32
+    remote 192.168.100.12/32

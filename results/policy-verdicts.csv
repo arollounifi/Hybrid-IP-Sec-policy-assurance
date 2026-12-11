@@ -1,0 +1,5 @@
+scenario,expected,observed,matches_expected,pass_checks,fail_checks,insufficient_evidence_checks,evidence
+classical_pq_required,FAIL,FAIL,True,5,1,0,evidence/classical.json
+hybrid_required,PASS,PASS,True,6,0,0,evidence/hybrid-regression.json
+optional_classical_fallback,FAIL,FAIL,True,5,1,0,evidence/optional-pq-fallback.json
+initial_child_separate_ke,INSUFFICIENT_EVIDENCE,INSUFFICIENT_EVIDENCE,True,6,0,2,evidence/initial-child-evidence.json

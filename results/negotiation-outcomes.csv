@@ -1,0 +1,5 @@
+scenario,environment,stage,expected,observed,evidence
+ike_mismatch,vm1-vm2,IKE_SA_INIT,Establishment rejected,Response 0 contains NO_PROPOSAL_CHOSEN,evidence/mismatch-vm1-vm2/ike-mismatch-vm1.log
+child_mismatch,carol-moon,CREATE_CHILD_SA rekey,Rekey rejected and IKE SA retained,Request 3 rejected with NO_PROPOSAL_CHOSEN and no replacement CHILD built,evidence/20261201-1627-21-carol-moon/carol.daemon.log
+child_mismatch,carol-moon,Responder proposal selection,Incompatible ESP proposals detected,Moon received X25519 and ML-KEM-768 but configured neither and found no acceptable proposal,evidence/20261201-1627-21-carol-moon/moon.daemon.log
+child_mismatch,vm1-vm2,Before and after rekey attempt,Original CHILD still installed at second snapshot,CHILD 9 and SPIs cbb90d80/c5eb4883 unchanged under IKE 4,evidence/mismatch-vm1-vm2/child-mismatch-before.txt | evidence/mismatch-vm1-vm2/child-mismatch-after.txt

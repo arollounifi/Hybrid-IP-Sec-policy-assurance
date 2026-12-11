@@ -1,0 +1,7 @@
+Esecuzione: /srv/strongswan-testing/testresults/20261201-1627-21/ikev2/rw-pqc-audit-child-mismatch
+
+=== carol ===
+Dec  1 15:27:22 carol charon-systemd: 00[LIB] loaded plugins: charon-systemd nonce pem pkcs1 ml openssl revocation constraints pubkey curl kernel-netlink socket-default updown vici
+
+=== moon ===
+Dec  1 15:27:21 moon charon-systemd: 00[LIB] loaded plugins: charon-systemd nonce pem pkcs1 ml openssl revocation constraints pubkey curl kernel-netlink socket-default updown vici

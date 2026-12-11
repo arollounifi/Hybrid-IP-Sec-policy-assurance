@@ -1,0 +1,2 @@
+strongSwan 6.0.4
+commit f79504994ae210904f5517abe195cccfa44843ba

@@ -1,0 +1,112 @@
+{
+  "tool": "pqc-audit",
+  "reports": [
+    {
+      "ike_sa": {
+        "name": "home",
+        "unique_id": "1",
+        "version": "2",
+        "state": "ESTABLISHED",
+        "local_host": "192.168.0.100",
+        "remote_host": "192.168.0.1",
+        "local_id": "carol@strongswan.org",
+        "remote_id": "moon.strongswan.org",
+        "encryption_algorithm": "AES_GCM_16",
+        "encryption_key_size": 256,
+        "prf_algorithm": "PRF_HMAC_SHA2_384",
+        "initial_key_exchange": "CURVE_25519",
+        "additional_key_exchanges": [
+          "ML_KEM_768"
+        ],
+        "initiator_spi": "ceadb2afb8815b43",
+        "responder_spi": "d3420303bb46bf56",
+        "children": [
+          {
+            "name": "home",
+            "unique_id": "1",
+            "state": "INSTALLED",
+            "protocol": "ESP",
+            "mode": "TUNNEL",
+            "encryption_algorithm": "AES_GCM_16",
+            "encryption_key_size": 256,
+            "initial_key_exchange": null,
+            "additional_key_exchanges": [],
+            "spi_in": "c19b40ff",
+            "spi_out": "c606c0e4",
+            "bytes_in": 84,
+            "bytes_out": 84,
+            "packets_in": 1,
+            "packets_out": 1,
+            "local_ts": [
+              "192.168.0.100/32"
+            ],
+            "remote_ts": [
+              "10.1.0.0/16"
+            ]
+          }
+        ]
+      },
+      "policy_evaluation": {
+        "checks": [
+          {
+            "property": "Initial key exchange",
+            "expected": "CURVE_25519",
+            "observed": "CURVE_25519",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "Additional key exchange",
+            "expected": "ML_KEM_768",
+            "observed": "ML_KEM_768",
+            "verdict": "PASS",
+            "reason": "Required additional key exchange was negotiated."
+          },
+          {
+            "property": "IKE encryption",
+            "expected": "AES_GCM_16",
+            "observed": "AES_GCM_16",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "IKE encryption key size",
+            "expected": "256",
+            "observed": "256",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "ESP encryption",
+            "expected": "AES_GCM_16",
+            "observed": "AES_GCM_16",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "ESP encryption key size",
+            "expected": "256",
+            "observed": "256",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "CHILD initial key exchange",
+            "expected": "CURVE_25519",
+            "observed": null,
+            "verdict": "INSUFFICIENT_EVIDENCE",
+            "reason": "Required evidence is not available through VICI."
+          },
+          {
+            "property": "CHILD additional key exchange",
+            "expected": "ML_KEM_768",
+            "observed": null,
+            "verdict": "INSUFFICIENT_EVIDENCE",
+            "reason": "No CHILD-specific additional KE evidence is available."
+          }
+        ],
+        "overall_verdict": "INSUFFICIENT_EVIDENCE"
+      }
+    }
+  ]
+}

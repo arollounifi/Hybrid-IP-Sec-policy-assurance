@@ -1,0 +1,8 @@
+{
+    "initial_key_exchange": "CURVE_25519",
+    "additional_key_exchange": "ML_KEM_768",
+    "ike_encryption": "AES_GCM_16",
+    "ike_key_size": 256,
+    "esp_encryption": "AES_GCM_16",
+    "esp_key_size": 256
+}

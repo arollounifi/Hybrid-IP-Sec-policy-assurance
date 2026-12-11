@@ -1,0 +1,100 @@
+{
+  "tool": "pqc-audit",
+  "reports": [
+    {
+      "ike_sa": {
+        "name": "hybrid",
+        "unique_id": "1",
+        "version": "2",
+        "state": "ESTABLISHED",
+        "local_host": "192.168.100.11",
+        "remote_host": "192.168.100.12",
+        "local_id": "CN=vm1",
+        "remote_id": "CN=vm2",
+        "encryption_algorithm": "AES_GCM_16",
+        "encryption_key_size": 256,
+        "prf_algorithm": "PRF_HMAC_SHA2_384",
+        "initial_key_exchange": "CURVE_25519",
+        "additional_key_exchanges": [
+          "ML_KEM_768"
+        ],
+        "initiator_spi": "3596510b4625d141",
+        "responder_spi": "8b9fc29800af75f2",
+        "children": [
+          {
+            "name": "hybrid-child",
+            "unique_id": "3",
+            "state": "INSTALLED",
+            "protocol": "ESP",
+            "mode": "TUNNEL",
+            "encryption_algorithm": "AES_GCM_16",
+            "encryption_key_size": 256,
+            "initial_key_exchange": "CURVE_25519",
+            "additional_key_exchanges": [
+              "ML_KEM_768"
+            ],
+            "spi_in": "c72d7963",
+            "spi_out": "cb9d48fe",
+            "bytes_in": 0,
+            "bytes_out": 0,
+            "packets_in": 0,
+            "packets_out": 0,
+            "local_ts": [
+              "192.168.100.11/32"
+            ],
+            "remote_ts": [
+              "192.168.100.12/32"
+            ]
+          }
+        ]
+      },
+      "policy_evaluation": {
+        "checks": [
+          {
+            "property": "Initial key exchange",
+            "expected": "CURVE_25519",
+            "observed": "CURVE_25519",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "Additional key exchange",
+            "expected": "ML_KEM_768",
+            "observed": "ML_KEM_768",
+            "verdict": "PASS",
+            "reason": "Required additional key exchange was negotiated."
+          },
+          {
+            "property": "IKE encryption",
+            "expected": "AES_GCM_16",
+            "observed": "AES_GCM_16",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "IKE encryption key size",
+            "expected": "256",
+            "observed": "256",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "ESP encryption",
+            "expected": "AES_GCM_16",
+            "observed": "AES_GCM_16",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "ESP encryption key size",
+            "expected": "256",
+            "observed": "256",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          }
+        ],
+        "overall_verdict": "PASS"
+      }
+    }
+  ]
+}
