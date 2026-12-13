@@ -1,0 +1,1 @@
+pqc-audit: invalid policy, no audit run: /etc/pqc-audit/policies/invalid-typo-key.json: unknown keys 'child_additional_ke' (did you mean 'child_additional_key_exchange'?); an unknown key would be ignored and its requirement silently dropped

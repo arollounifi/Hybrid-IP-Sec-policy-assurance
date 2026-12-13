@@ -1,0 +1,104 @@
+Dec 12 16:05:53 moon systemd[1]: Starting strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using swanctl...
+Dec 12 16:05:53 moon charon-systemd: 00[DMN] Starting charon-systemd IKE daemon (strongSwan 6.0.4, Linux 6.18.0, x86_64)
+Dec 12 16:05:53 moon charon-systemd: 00[LIB] providers loaded by OpenSSL: legacy default
+Dec 12 16:05:53 moon charon-systemd: 00[LIB] loaded plugins: charon-systemd nonce pem pkcs1 ml openssl revocation constraints pubkey curl kernel-netlink socket-default updown vici
+Dec 12 16:05:53 moon charon-systemd: 00[JOB] spawning 16 worker threads
+Dec 12 16:05:53 moon charon-systemd: 05[CFG] loaded certificate 'C=CH, O=strongSwan Project, CN=moon.strongswan.org'
+Dec 12 16:05:53 moon charon-systemd: 10[CFG] loaded certificate 'C=CH, O=strongSwan Project, CN=strongSwan Root CA'
+Dec 12 16:05:53 moon charon-systemd: 14[CFG] loaded RSA private key
+Dec 12 16:05:53 moon charon-systemd: 05[CFG] added vici connection: rw
+Dec 12 16:05:53 moon swanctl[18803]: loaded certificate from '/etc/swanctl/x509/moonCert.pem'
+Dec 12 16:05:53 moon swanctl[18803]: loaded certificate from '/etc/swanctl/x509ca/strongswanCert.pem'
+Dec 12 16:05:53 moon swanctl[18803]: loaded rsa key from '/etc/swanctl/rsa/moonKey.pem'
+Dec 12 16:05:53 moon swanctl[18803]: no authorities found, 0 unloaded
+Dec 12 16:05:53 moon swanctl[18803]: no pools found, 0 unloaded
+Dec 12 16:05:53 moon swanctl[18803]: loaded connection 'rw'
+Dec 12 16:05:53 moon swanctl[18803]: successfully loaded 1 connections, 0 unloaded
+Dec 12 16:05:53 moon systemd[1]: Started strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using swanctl.
+Dec 12 16:05:54 moon charon-systemd: 09[NET] received packet: from 192.168.0.100[500] to 192.168.0.1[500] (248 bytes)
+Dec 12 16:05:54 moon charon-systemd: 09[ENC] parsed IKE_SA_INIT request 0 [ SA KE No N(NATD_S_IP) N(NATD_D_IP) N(FRAG_SUP) N(HASH_ALG) N(REDIR_SUP) N(IKE_INT_SUP) ]
+Dec 12 16:05:54 moon charon-systemd: 09[IKE] 192.168.0.100 is initiating an IKE_SA
+Dec 12 16:05:54 moon charon-systemd: 09[CFG] selected proposal: IKE:AES_GCM_16_256/PRF_HMAC_SHA2_384/CURVE_25519/KE1_ML_KEM_768
+Dec 12 16:05:54 moon charon-systemd: 09[IKE] sending cert request for "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+Dec 12 16:05:54 moon charon-systemd: 09[ENC] generating IKE_SA_INIT response 0 [ SA KE No N(NATD_S_IP) N(NATD_D_IP) CERTREQ N(FRAG_SUP) N(HASH_ALG) N(CHDLESS_SUP) N(IKE_INT_SUP) N(MULT_AUTH) ]
+Dec 12 16:05:54 moon charon-systemd: 09[NET] sending packet: from 192.168.0.1[500] to 192.168.0.100[500] (281 bytes)
+Dec 12 16:05:54 moon charon-systemd: 14[NET] received packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (1248 bytes)
+Dec 12 16:05:54 moon charon-systemd: 14[ENC] parsed IKE_INTERMEDIATE request 1 [ EF(1/2) ]
+Dec 12 16:05:54 moon charon-systemd: 14[ENC] received fragment #1 of 2, waiting for complete IKE message
+Dec 12 16:05:54 moon charon-systemd: 11[NET] received packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (66 bytes)
+Dec 12 16:05:54 moon charon-systemd: 11[ENC] parsed IKE_INTERMEDIATE request 1 [ EF(2/2) ]
+Dec 12 16:05:54 moon charon-systemd: 11[ENC] received fragment #2 of 2, reassembled fragmented IKE message (1249 bytes)
+Dec 12 16:05:54 moon charon-systemd: 11[ENC] parsed IKE_INTERMEDIATE request 1 [ KE ]
+Dec 12 16:05:54 moon charon-systemd: 11[ENC] generating IKE_INTERMEDIATE response 1 [ KE ]
+Dec 12 16:05:54 moon charon-systemd: 11[NET] sending packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (1153 bytes)
+Dec 12 16:05:54 moon charon-systemd: 13[NET] received packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (1248 bytes)
+Dec 12 16:05:54 moon charon-systemd: 13[ENC] parsed IKE_AUTH request 2 [ EF(1/2) ]
+Dec 12 16:05:54 moon charon-systemd: 13[ENC] received fragment #1 of 2, waiting for complete IKE message
+Dec 12 16:05:54 moon charon-systemd: 15[NET] received packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (752 bytes)
+Dec 12 16:05:54 moon charon-systemd: 15[ENC] parsed IKE_AUTH request 2 [ EF(2/2) ]
+Dec 12 16:05:54 moon charon-systemd: 15[ENC] received fragment #2 of 2, reassembled fragmented IKE message (1935 bytes)
+Dec 12 16:05:54 moon charon-systemd: 15[ENC] parsed IKE_AUTH request 2 [ IDi CERT N(INIT_CONTACT) CERTREQ IDr AUTH SA TSi TSr N(MOBIKE_SUP) N(ADD_6_ADDR) N(MULT_AUTH) N(EAP_ONLY) N(MSG_ID_SYN_SUP) ]
+Dec 12 16:05:54 moon charon-systemd: 15[IKE] received cert request for "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+Dec 12 16:05:54 moon charon-systemd: 15[IKE] received end entity cert "C=CH, O=strongSwan Project, OU=Research, CN=carol@strongswan.org"
+Dec 12 16:05:54 moon charon-systemd: 15[CFG] looking for peer configs matching 192.168.0.1[moon.strongswan.org]...192.168.0.100[carol@strongswan.org]
+Dec 12 16:05:54 moon charon-systemd: 15[CFG] selected peer config 'rw'
+Dec 12 16:05:54 moon charon-systemd: 15[CFG]   using certificate "C=CH, O=strongSwan Project, OU=Research, CN=carol@strongswan.org"
+Dec 12 16:05:54 moon charon-systemd: 15[CFG]   using trusted ca certificate "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+Dec 12 16:05:54 moon charon-systemd: 15[CFG]   reached self-signed root ca with a path length of 0
+Dec 12 16:05:54 moon charon-systemd: 15[CFG] checking certificate status of "C=CH, O=strongSwan Project, OU=Research, CN=carol@strongswan.org"
+Dec 12 16:05:54 moon charon-systemd: 15[CFG]   fetching crl from 'http://crl.strongswan.org/strongswan.crl' ...
+Dec 12 16:05:54 moon charon-systemd: 15[CFG]   using trusted certificate "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+Dec 12 16:05:54 moon charon-systemd: 15[CFG]   crl correctly signed by "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+Dec 12 16:05:54 moon charon-systemd: 15[CFG]   crl is stale: since Nov 27 14:23:55 2026
+Dec 12 16:05:54 moon charon-systemd: 15[CFG] certificate status is unknown, crl is stale
+Dec 12 16:05:54 moon charon-systemd: 15[IKE] authentication of 'carol@strongswan.org' with RSA_EMSA_PSS_SHA2_256_SALT_32 successful
+Dec 12 16:05:54 moon charon-systemd: 15[IKE] peer supports MOBIKE
+Dec 12 16:05:54 moon charon-systemd: 15[IKE] authentication of 'moon.strongswan.org' (myself) with RSA_EMSA_PSS_SHA2_256_SALT_32 successful
+Dec 12 16:05:54 moon charon-systemd: 15[IKE] sending end entity cert "C=CH, O=strongSwan Project, CN=moon.strongswan.org"
+Dec 12 16:05:54 moon charon-systemd: 15[IKE] IKE_SA rw[1] established between 192.168.0.1[moon.strongswan.org]...192.168.0.100[carol@strongswan.org]
+Dec 12 16:05:54 moon charon-systemd: 15[IKE] scheduling rekeying in 13632s
+Dec 12 16:05:54 moon charon-systemd: 15[IKE] maximum IKE_SA lifetime 15072s
+Dec 12 16:05:54 moon charon-systemd: 15[CFG] selected proposal: ESP:AES_GCM_16_256/NO_EXT_SEQ
+Dec 12 16:05:54 moon charon-systemd: 15[IKE] CHILD_SA net{1} established with SPIs c300e5cf_i c58eb5a2_o and TS 10.1.0.0/16 === 192.168.0.100/32
+Dec 12 16:05:54 moon charon-systemd: 15[ENC] generating IKE_AUTH response 2 [ IDr CERT AUTH SA TSi TSr N(MOBIKE_SUP) N(ADD_4_ADDR) N(ADD_6_ADDR) N(ADD_6_ADDR) ]
+Dec 12 16:05:54 moon charon-systemd: 15[ENC] splitting IKE message (1865 bytes) into 2 fragments
+Dec 12 16:05:54 moon charon-systemd: 15[ENC] generating IKE_AUTH response 2 [ EF(1/2) ]
+Dec 12 16:05:54 moon charon-systemd: 15[ENC] generating IKE_AUTH response 2 [ EF(2/2) ]
+Dec 12 16:05:54 moon charon-systemd: 15[NET] sending packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (1248 bytes)
+Dec 12 16:05:54 moon charon-systemd: 15[NET] sending packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (682 bytes)
+Dec 12 16:05:58 moon charon-systemd: 06[NET] received packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (245 bytes)
+Dec 12 16:05:58 moon charon-systemd: 06[ENC] parsed CREATE_CHILD_SA request 3 [ N(REKEY_SA) SA No KE TSi TSr ]
+Dec 12 16:05:58 moon charon-systemd: 06[CFG] selected proposal: ESP:AES_GCM_16_256/CURVE_25519/NO_EXT_SEQ/KE1_ML_KEM_768
+Dec 12 16:05:58 moon charon-systemd: 06[ENC] generating CREATE_CHILD_SA response 3 [ SA No KE TSi TSr N(ADD_KE) ]
+Dec 12 16:05:58 moon charon-systemd: 06[NET] sending packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (242 bytes)
+Dec 12 16:05:58 moon charon-systemd: 05[NET] received packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (75 bytes)
+Dec 12 16:05:58 moon charon-systemd: 05[ENC] parsed IKE_FOLLOWUP_KE request 4 [ EF(2/2) ]
+Dec 12 16:05:58 moon charon-systemd: 05[ENC] received fragment #2 of 2, waiting for complete IKE message
+Dec 12 16:05:58 moon charon-systemd: 08[NET] received packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (1248 bytes)
+Dec 12 16:05:58 moon charon-systemd: 08[ENC] parsed IKE_FOLLOWUP_KE request 4 [ EF(1/2) ]
+Dec 12 16:05:58 moon charon-systemd: 08[ENC] received fragment #1 of 2, reassembled fragmented IKE message (1258 bytes)
+Dec 12 16:05:58 moon charon-systemd: 08[ENC] parsed IKE_FOLLOWUP_KE request 4 [ KE N(ADD_KE) ]
+Dec 12 16:05:58 moon charon-systemd: 08[IKE] inbound CHILD_SA net{2} established with SPIs cdd63d2e_i cde5fc41_o and TS 10.1.0.0/16 === 192.168.0.100/32
+Dec 12 16:05:58 moon charon-systemd: 08[ENC] generating IKE_FOLLOWUP_KE response 4 [ KE ]
+Dec 12 16:05:58 moon charon-systemd: 08[NET] sending packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (1153 bytes)
+Dec 12 16:05:58 moon charon-systemd: 07[NET] received packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (69 bytes)
+Dec 12 16:05:58 moon charon-systemd: 07[ENC] parsed INFORMATIONAL request 5 [ D ]
+Dec 12 16:05:58 moon charon-systemd: 07[IKE] received DELETE for ESP CHILD_SA with SPI c58eb5a2
+Dec 12 16:05:58 moon charon-systemd: 07[IKE] closing CHILD_SA net{1} with SPIs c300e5cf_i (0 bytes) c58eb5a2_o (0 bytes) and TS 10.1.0.0/16 === 192.168.0.100/32
+Dec 12 16:05:58 moon charon-systemd: 07[IKE] sending DELETE for ESP CHILD_SA with SPI c300e5cf
+Dec 12 16:05:58 moon charon-systemd: 07[IKE] outbound CHILD_SA net{2} established with SPIs cdd63d2e_i cde5fc41_o and TS 10.1.0.0/16 === 192.168.0.100/32
+Dec 12 16:05:58 moon charon-systemd: 07[IKE] rekeyed CHILD_SA net{1} with SPIs c300e5cf_i c58eb5a2_o with net{2} with SPIs cdd63d2e_i cde5fc41_o
+Dec 12 16:05:58 moon charon-systemd: 07[IKE] delay closing of inbound CHILD_SA net{1} for 5s
+Dec 12 16:05:58 moon charon-systemd: 07[ENC] generating INFORMATIONAL response 5 [ D ]
+Dec 12 16:05:58 moon charon-systemd: 07[NET] sending packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (69 bytes)
+Dec 12 16:05:59 moon charon-systemd: 10[NET] received packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (65 bytes)
+Dec 12 16:05:59 moon charon-systemd: 10[ENC] parsed INFORMATIONAL request 6 [ D ]
+Dec 12 16:05:59 moon charon-systemd: 10[IKE] received DELETE for IKE_SA rw[1]
+Dec 12 16:05:59 moon charon-systemd: 10[IKE] deleting IKE_SA rw[1] between 192.168.0.1[moon.strongswan.org]...192.168.0.100[carol@strongswan.org]
+Dec 12 16:05:59 moon charon-systemd: 10[IKE] IKE_SA deleted
+Dec 12 16:05:59 moon charon-systemd: 10[ENC] generating INFORMATIONAL response 6 [ ]
+Dec 12 16:05:59 moon charon-systemd: 10[NET] sending packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (57 bytes)
+Dec 12 16:05:59 moon charon-systemd: 00[DMN] SIGTERM received, shutting down
+Dec 12 16:05:59 moon systemd[1]: Stopping strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using swanctl...
+Dec 12 16:05:59 moon systemd[1]: strongswan.service: Deactivated successfully.
+Dec 12 16:05:59 moon systemd[1]: Stopped strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using swanctl.

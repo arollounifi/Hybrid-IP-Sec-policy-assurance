@@ -1,0 +1,16 @@
+sudo -v
+sudo tc qdisc replace dev moon-eth0 root handle 7a10: netem delay 50ms loss 1%
+sudo ./do-tests ikev2/rw-pqc-bench-classical-delay50-loss1
+sudo ./do-tests ikev2/rw-pqc-bench-hybrid-delay50-loss1
+sudo tc qdisc replace dev moon-eth0 root handle 8007: noqueue
+sudo ./do-tests ikev2/rw-pqc-bench-classical
+sudo ./do-tests ikev2/rw-pqc-bench-hybrid
+sudo tc qdisc replace dev moon-eth0 root handle 7a10: netem delay 50ms
+sudo ./do-tests ikev2/rw-pqc-bench-classical-delay50
+sudo ./do-tests ikev2/rw-pqc-bench-hybrid-delay50
+sudo tc qdisc replace dev moon-eth0 root handle 8007: noqueue
+sudo -v
+sudo tc qdisc replace dev moon-eth0 root handle 8007: noqueue
+sudo -v
+sudo ./do-tests ikev2/rw-pqc-bench-ike-rekey
+sudo ./do-tests ikev2/rw-pqc-bench-child-rekey

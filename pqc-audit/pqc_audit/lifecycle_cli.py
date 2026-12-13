@@ -1,4 +1,5 @@
 import argparse
+import sys
 
 from pqc_audit.lifecycle_report import (
     load_audit_report,
@@ -24,10 +25,18 @@ def main():
         help="Audit report captured after the lifecycle event.",
     )
 
+    parser.add_argument(
+        "--connection",
+        help="Compare this connection when the reports contain several.",
+    )
+
     args = parser.parse_args()
 
-    before = load_audit_report(args.before)
-    after = load_audit_report(args.after)
+    try:
+        before = load_audit_report(args.before, args.connection)
+        after = load_audit_report(args.after, args.connection)
+    except (OSError, ValueError) as error:  # unreadable file, not JSON, no SA
+        sys.exit(f"pqc-audit-lifecycle: {error}")
 
     comparison = compare_lifecycle(before, after)
 
@@ -45,6 +54,11 @@ def main():
         f"  Unique ID      : "
         f"{comparison.old_ike_id} -> "
         f"{comparison.new_ike_id}"
+    )
+    print(
+        f"  State          : "
+        f"{comparison.old_state} -> "
+        f"{comparison.new_state}"
     )
     print(
         f"  Initiator SPI  : "

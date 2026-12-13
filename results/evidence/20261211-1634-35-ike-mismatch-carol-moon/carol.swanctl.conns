@@ -1,0 +1,11 @@
+home: IKEv2, no reauthentication, rekeying every 14400s
+  local:  192.168.0.100[500]
+  remote: 192.168.0.1[500]
+  local public key authentication:
+    id: carol@strongswan.org
+    certs: C=CH, O=strongSwan Project, OU=Research, CN=carol@strongswan.org
+  remote public key authentication:
+    id: moon.strongswan.org
+  home: TUNNEL, rekeying every 3600s
+    local:  dynamic
+    remote: 10.1.0.0/16

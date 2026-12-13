@@ -1,0 +1,13 @@
+# rw-mlkem-child-rekey with wait-rekeyed-child.sh: 10 single runs + the first scenario of batch 20261212-1827-14.
+# run fails=<~~~ FAIL markers> <lines with wait-rekeyed-child.sh in console.log>
+20261212-1833-53 fails=0 1
+20261212-1833-57 fails=0 1
+20261212-1834-00 fails=0 1
+20261212-1834-04 fails=0 1
+20261212-1834-08 fails=0 1
+20261212-1834-12 fails=0 1
+20261212-1834-15 fails=0 1
+20261212-1834-19 fails=0 1
+20261212-1834-22 fails=0 1
+20261212-1834-25 fails=0 1
+20261212-1827-14 fails=0 1

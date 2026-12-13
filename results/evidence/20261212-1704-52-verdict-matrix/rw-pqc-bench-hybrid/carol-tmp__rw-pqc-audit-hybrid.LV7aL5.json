@@ -1,0 +1,155 @@
+{
+  "tool": "pqc-audit",
+  "tool_version": "0.2.0.dev0",
+  "tool_source_sha256": "96eea4be2c1bc9988ed6d6ad8c6e0b8a5c932f8887bed4f18e7ac65a3a334931",
+  "generated_at": "2026-12-12T16:06:30Z",
+  "policy": {
+    "path": "/etc/pqc-audit/policies/hybrid-required.json",
+    "sha256": "3e0b571baa574cda7e5e60044a12f910a03be0902e3df77891163a92cfdd5206"
+  },
+  "connection_filter": null,
+  "reports": [
+    {
+      "ike_sa": {
+        "name": "home",
+        "unique_id": "1",
+        "version": "2",
+        "state": "ESTABLISHED",
+        "local_host": "192.168.0.100",
+        "remote_host": "192.168.0.1",
+        "local_id": "carol@strongswan.org",
+        "remote_id": "moon.strongswan.org",
+        "encryption_algorithm": "AES_GCM_16",
+        "encryption_key_size": 256,
+        "prf_algorithm": "PRF_HMAC_SHA2_384",
+        "initial_key_exchange": "CURVE_25519",
+        "additional_key_exchanges": [
+          "ML_KEM_768"
+        ],
+        "initiator_spi": "9b65ccd4a7cf85c0",
+        "responder_spi": "61e7dd38bc251a65",
+        "established_seconds": 0,
+        "children": [
+          {
+            "name": "home",
+            "unique_id": "1",
+            "state": "INSTALLED",
+            "protocol": "ESP",
+            "mode": "TUNNEL",
+            "encryption_algorithm": "AES_GCM_16",
+            "encryption_key_size": 256,
+            "initial_key_exchange": null,
+            "additional_key_exchanges": [],
+            "spi_in": "cc295ad7",
+            "spi_out": "c86aa094",
+            "bytes_in": 0,
+            "bytes_out": 0,
+            "packets_in": 0,
+            "packets_out": 0,
+            "local_ts": [
+              "192.168.0.100/32"
+            ],
+            "remote_ts": [
+              "10.1.0.0/16"
+            ],
+            "install_time": 0
+          }
+        ]
+      },
+      "policy_evaluation": {
+        "checks": [
+          {
+            "property": "Initial key exchange",
+            "expected": "CURVE_25519",
+            "observed": "CURVE_25519",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "Additional key exchange",
+            "expected": "ML_KEM_768",
+            "observed": "ML_KEM_768",
+            "verdict": "PASS",
+            "reason": "Required additional key exchange was negotiated."
+          },
+          {
+            "property": "IKE encryption",
+            "expected": "AES_GCM_16",
+            "observed": "AES_GCM_16",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "IKE encryption key size",
+            "expected": "256",
+            "observed": "256",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "ESP encryption",
+            "expected": "AES_GCM_16",
+            "observed": "AES_GCM_16",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "ESP encryption key size",
+            "expected": "256",
+            "observed": "256",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          }
+        ],
+        "overall_verdict": "PASS",
+        "evaluated_child_id": "1",
+        "child_stage": "initial",
+        "child_stage_basis": "VICI timers: IKE SA established 0 s ago, CHILD SA created 0 s ago (install-time, tolerance 2 s). VICI does not report which exchange created the CHILD SA.",
+        "child_selection": "1 CHILD SA listed (#1 INSTALLED); evaluated #1, the newest in use."
+      },
+      "authentication": {
+        "local": {
+          "identity": "carol@strongswan.org",
+          "configured_classes": [
+            "public key"
+          ],
+          "certificate": {
+            "subject": "C=CH, O=strongSwan Project, OU=Research, CN=carol@strongswan.org",
+            "issuer": "C=CH, O=strongSwan Project, CN=strongSwan Root CA",
+            "subject_alt_names": [
+              "carol@strongswan.org"
+            ],
+            "public_key": "RSA",
+            "key_bits": 3072,
+            "signature_algorithm": "sha256WithRSAEncryption",
+            "post_quantum": false
+          },
+          "certificate_source": "list-conns (configured certificate)"
+        },
+        "remote": {
+          "identity": "moon.strongswan.org",
+          "configured_classes": [
+            "public key"
+          ],
+          "certificate": {
+            "subject": "C=CH, O=strongSwan Project, CN=moon.strongswan.org",
+            "issuer": "C=CH, O=strongSwan Project, CN=strongSwan Root CA",
+            "subject_alt_names": [
+              "moon.strongswan.org"
+            ],
+            "public_key": "RSA",
+            "key_bits": 3072,
+            "signature_algorithm": "sha256WithRSAEncryption",
+            "post_quantum": false
+          },
+          "certificate_source": "list-certs (matched by identity)"
+        },
+        "post_quantum": false,
+        "limitations": [
+          "VICI list-sas (strongSwan 6.0.4) does not report the authentication method or signature scheme used in IKE_AUTH; it is visible only in the charon log ('authentication of ... with <scheme> successful').",
+          "VICI does not link certificates to an SA: the remote certificate is the certificate from list-certs whose subject or subjectAltName matches the negotiated remote identity."
+        ]
+      }
+    }
+  ]
+}

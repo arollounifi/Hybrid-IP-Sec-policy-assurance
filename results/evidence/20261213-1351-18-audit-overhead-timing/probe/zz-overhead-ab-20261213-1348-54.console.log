@@ -1,0 +1,112 @@
+PRE-TEST
+
+moon# iptables-restore < /etc/iptables.rules
+
+carol# iptables-restore < /etc/iptables.rules
+
+moon# systemctl start strongswan
+
+carol# systemctl start strongswan
+
+moon# expect-connection rw
+
+carol# expect-connection home
+
+carol# swanctl --initiate --child home 2> /dev/null
+[IKE] initiating IKE_SA home[1] to 192.168.0.1
+[ENC] generating IKE_SA_INIT request 0 [ SA KE No N(NATD_S_IP) N(NATD_D_IP) N(FRAG_SUP) N(HASH_ALG) N(REDIR_SUP) N(IKE_INT_SUP) ]
+[NET] sending packet: from 192.168.0.100[500] to 192.168.0.1[500] (248 bytes)
+[NET] received packet: from 192.168.0.1[500] to 192.168.0.100[500] (281 bytes)
+[ENC] parsed IKE_SA_INIT response 0 [ SA KE No N(NATD_S_IP) N(NATD_D_IP) CERTREQ N(FRAG_SUP) N(HASH_ALG) N(CHDLESS_SUP) N(IKE_INT_SUP) N(MULT_AUTH) ]
+[CFG] selected proposal: IKE:AES_GCM_16_256/PRF_HMAC_SHA2_384/CURVE_25519/KE1_ML_KEM_768
+[IKE] received cert request for "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+[ENC] generating IKE_INTERMEDIATE request 1 [ KE ]
+[ENC] splitting IKE message (1249 bytes) into 2 fragments
+[ENC] generating IKE_INTERMEDIATE request 1 [ EF(1/2) ]
+[ENC] generating IKE_INTERMEDIATE request 1 [ EF(2/2) ]
+[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (1248 bytes)
+[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (66 bytes)
+[NET] received packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (1153 bytes)
+[ENC] parsed IKE_INTERMEDIATE response 1 [ KE ]
+[IKE] sending cert request for "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+[IKE] authentication of 'carol@strongswan.org' (myself) with RSA_EMSA_PSS_SHA2_256_SALT_32 successful
+[IKE] sending end entity cert "C=CH, O=strongSwan Project, OU=Research, CN=carol@strongswan.org"
+[IKE] establishing CHILD_SA home{1}
+[ENC] generating IKE_AUTH request 2 [ IDi CERT N(INIT_CONTACT) CERTREQ IDr AUTH SA TSi TSr N(MOBIKE_SUP) N(ADD_6_ADDR) N(MULT_AUTH) N(EAP_ONLY) N(MSG_ID_SYN_SUP) ]
+[ENC] splitting IKE message (1935 bytes) into 2 fragments
+[ENC] generating IKE_AUTH request 2 [ EF(1/2) ]
+[ENC] generating IKE_AUTH request 2 [ EF(2/2) ]
+[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (1248 bytes)
+[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (752 bytes)
+[NET] received packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (1248 bytes)
+[ENC] parsed IKE_AUTH response 2 [ EF(1/2) ]
+[ENC] received fragment #1 of 2, waiting for complete IKE message
+[NET] received packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (682 bytes)
+[ENC] parsed IKE_AUTH response 2 [ EF(2/2) ]
+[ENC] received fragment #2 of 2, reassembled fragmented IKE message (1865 bytes)
+[ENC] parsed IKE_AUTH response 2 [ IDr CERT AUTH SA TSi TSr N(MOBIKE_SUP) N(ADD_4_ADDR) N(ADD_6_ADDR) N(ADD_6_ADDR) ]
+[IKE] received end entity cert "C=CH, O=strongSwan Project, CN=moon.strongswan.org"
+[CFG]   using certificate "C=CH, O=strongSwan Project, CN=moon.strongswan.org"
+[CFG]   using trusted ca certificate "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+[CFG]   reached self-signed root ca with a path length of 0
+[CFG] checking certificate status of "C=CH, O=strongSwan Project, CN=moon.strongswan.org"
+[CFG]   fetching crl from 'http://crl.strongswan.org/strongswan.crl' ...
+[CFG]   using trusted certificate "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+[CFG]   crl correctly signed by "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+[CFG]   crl is stale: since Nov 27 14:23:55 2026
+[CFG] certificate status is unknown, crl is stale
+[IKE] authentication of 'moon.strongswan.org' with RSA_EMSA_PSS_SHA2_256_SALT_32 successful
+[IKE] peer supports MOBIKE
+[IKE] IKE_SA home[1] established between 192.168.0.100[carol@strongswan.org]...192.168.0.1[moon.strongswan.org]
+[IKE] scheduling rekeying in 13756s
+[IKE] maximum IKE_SA lifetime 15196s
+[CFG] selected proposal: ESP:AES_GCM_16_256/NO_EXT_SEQ
+[IKE] CHILD_SA home{1} established with SPIs c1caccf5_i caa8cf29_o and TS 192.168.0.100/32 === 10.1.0.0/16
+initiate completed successfully
+
+
+TEST
+
+carol# swanctl --list-sas --raw | grep 'home.*state=ESTABLISHED.*encr-alg=AES_GCM_16 encr-keysize=256.*prf-alg=PRF_HMAC_SHA2_384 dh-group=CURVE_25519 ake1=ML_KEM_768.*child-sas.*state=INSTALLED.*encr-alg=AES_GCM_16 encr-keysize=256' [YES]
+list-sa event {home {uniqueid=1 version=2 state=ESTABLISHED local-host=192.168.0.100 local-port=4500 local-id=carol@strongswan.org remote-host=192.168.0.1 remote-port=4500 remote-id=moon.strongswan.org initiator=yes initiator-spi=0ca2fc38b3c6451b responder-spi=04d10ef3ea4180a1 encr-alg=AES_GCM_16 encr-keysize=256 prf-alg=PRF_HMAC_SHA2_384 dh-group=CURVE_25519 ake1=ML_KEM_768 established=0 rekey-time=13756 child-sas {home-1 {name=home uniqueid=1 reqid=1 state=INSTALLED mode=TUNNEL protocol=ESP spi-in=c1caccf5 spi-out=caa8cf29 encr-alg=AES_GCM_16 encr-keysize=256 bytes-in=0 packets-in=0 bytes-out=0 packets-out=0 rekey-time=3240 life-time=3960 install-time=0 local-ts=[192.168.0.100/32] remote-ts=[10.1.0.0/16]}}}}
+
+carol# python3 -B /etc/pqc-audit/measure_ab.py cache | grep 'PQCAB done' [YES]
+PQCAB done mode=cache sa=('1', '0ca2fc38b3c6451b', '04d10ef3ea4180a1', ('1',))
+
+carol# cat /tmp/pqcab.out | grep 'PQCAB' [YES]
+PQCAB package current /etc/pqc-audit/pqc_audit/__init__.py
+PQCAB package delivered /etc/pqc-audit-delivered/pqc_audit/__init__.py
+PQCAB {"tool": "current", "method": "exact", "n": 20, "median_ms": 87.629, "min_ms": 84.198, "max_ms": 128.436, "samples_ms": [128.436, 84.621, 84.849, 88.241, 89.565, 89.444, 87.541, 87.717, 86.134, 89.328, 87.854, 88.324, 86.63, 88.156, 88.558, 85.898, 87.351, 87.469, 86.222, 84.198]}
+PQCAB {"tool": "current", "method": "cached", "n": 20, "median_ms": 79.492, "min_ms": 75.379, "max_ms": 83.872, "samples_ms": [81.322, 79.045, 77.331, 77.768, 79.598, 78.881, 81.581, 80.765, 83.872, 82.161, 82.483, 81.953, 82.183, 79.386, 78.542, 79.917, 78.289, 78.174, 78.706, 75.379]}
+PQCAB {"tool": "delivered", "method": "exact", "n": 20, "median_ms": 68.521, "min_ms": 66.039, "max_ms": 70.898, "samples_ms": [69.524, 68.929, 68.532, 67.316, 68.51, 68.629, 70.435, 70.898, 69.688, 69.64, 70.21, 68.683, 68.022, 67.372, 67.197, 67.026, 67.691, 67.206, 67.277, 66.039]}
+PQCAB {"tool": "delivered", "method": "cached", "n": 20, "median_ms": 66.415, "min_ms": 64.526, "max_ms": 68.378, "samples_ms": [66.867, 68.378, 66.085, 65.51, 66.079, 68.015, 67.33, 66.49, 65.589, 66.606, 66.709, 67.845, 67.933, 67.613, 65.345, 64.526, 65.205, 66.34, 64.666, 65.726]}
+PQCAB {"tool": "floor", "method": "exact", "n": 20, "median_ms": 14.309, "min_ms": 13.708, "max_ms": 14.78, "samples_ms": [14.51, 14.78, 14.461, 13.708, 14.296, 14.614, 14.477, 14.385, 14.226, 14.11, 14.023, 14.104, 14.429, 14.087, 13.78, 14.037, 14.347, 14.423, 14.323, 13.906]}
+PQCAB cached current-delivered=13.077 ms ratio=1.197
+PQCAB exact current-delivered=19.108 ms ratio=1.279
+PQCAB done mode=cache sa=('1', '0ca2fc38b3c6451b', '04d10ef3ea4180a1', ('1',))
+
+carol# cat /tmp/pqcab.out | grep 'PQCAB ERROR' [NO]
+
+
+POST-TEST
+
+carol# swanctl --terminate --ike home
+[IKE] deleting IKE_SA home[1] between 192.168.0.100[carol@strongswan.org]...192.168.0.1[moon.strongswan.org]
+[IKE] sending DELETE for IKE_SA home[1]
+[ENC] generating INFORMATIONAL request 3 [ D ]
+[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (65 bytes)
+[NET] received packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (57 bytes)
+[ENC] parsed INFORMATIONAL response 3 [ ]
+[IKE] IKE_SA deleted
+terminate completed successfully
+
+carol# systemctl stop strongswan
+
+moon# systemctl stop strongswan
+
+moon# iptables-restore < /etc/iptables.flush
+
+carol# iptables-restore < /etc/iptables.flush
+
+moon# killall tcpdump
+

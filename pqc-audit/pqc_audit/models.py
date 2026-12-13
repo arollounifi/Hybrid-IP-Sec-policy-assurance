@@ -12,7 +12,7 @@ class ChildSaEvidence:
 
     encryption_algorithm: Optional[str] = None
     encryption_key_size: Optional[int] = None
-   
+
     initial_key_exchange: Optional[str] = None
     additional_key_exchanges: list[str] = field(default_factory=list)
 
@@ -26,6 +26,10 @@ class ChildSaEvidence:
 
     local_ts: list[str] = field(default_factory=list)
     remote_ts: list[str] = field(default_factory=list)
+
+    # VICI `install-time`: seconds since strongSwan created the CHILD SA
+    # (child_sa_create(), strongSwan 6.0.4 child_sa.c), despite the name.
+    install_time: Optional[int] = None
 
 
 @dataclass

@@ -1,0 +1,136 @@
+PRE-TEST
+
+moon# iptables-restore < /etc/iptables.rules
+
+carol# iptables-restore < /etc/iptables.rules
+
+moon# systemctl start strongswan
+
+carol# systemctl start strongswan
+
+moon# expect-connection rw
+
+carol# expect-connection home
+
+carol# swanctl --initiate --child home 2> /dev/null
+[IKE] initiating IKE_SA home[1] to 192.168.0.1
+[ENC] generating IKE_SA_INIT request 0 [ SA KE No N(NATD_S_IP) N(NATD_D_IP) N(FRAG_SUP) N(HASH_ALG) N(REDIR_SUP) N(IKE_INT_SUP) ]
+[NET] sending packet: from 192.168.0.100[500] to 192.168.0.1[500] (248 bytes)
+[NET] received packet: from 192.168.0.1[500] to 192.168.0.100[500] (281 bytes)
+[ENC] parsed IKE_SA_INIT response 0 [ SA KE No N(NATD_S_IP) N(NATD_D_IP) CERTREQ N(FRAG_SUP) N(HASH_ALG) N(CHDLESS_SUP) N(IKE_INT_SUP) N(MULT_AUTH) ]
+[CFG] selected proposal: IKE:AES_GCM_16_256/PRF_HMAC_SHA2_384/CURVE_25519/KE1_ML_KEM_768
+[IKE] received cert request for "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+[ENC] generating IKE_INTERMEDIATE request 1 [ KE ]
+[ENC] splitting IKE message (1249 bytes) into 2 fragments
+[ENC] generating IKE_INTERMEDIATE request 1 [ EF(1/2) ]
+[ENC] generating IKE_INTERMEDIATE request 1 [ EF(2/2) ]
+[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (1248 bytes)
+[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (66 bytes)
+[NET] received packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (1153 bytes)
+[ENC] parsed IKE_INTERMEDIATE response 1 [ KE ]
+[IKE] sending cert request for "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+[IKE] authentication of 'carol@strongswan.org' (myself) with RSA_EMSA_PSS_SHA2_256_SALT_32 successful
+[IKE] sending end entity cert "C=CH, O=strongSwan Project, OU=Research, CN=carol@strongswan.org"
+[IKE] establishing CHILD_SA home{1}
+[ENC] generating IKE_AUTH request 2 [ IDi CERT N(INIT_CONTACT) CERTREQ IDr AUTH SA TSi TSr N(MOBIKE_SUP) N(ADD_6_ADDR) N(MULT_AUTH) N(EAP_ONLY) N(MSG_ID_SYN_SUP) ]
+[ENC] splitting IKE message (1935 bytes) into 2 fragments
+[ENC] generating IKE_AUTH request 2 [ EF(1/2) ]
+[ENC] generating IKE_AUTH request 2 [ EF(2/2) ]
+[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (1248 bytes)
+[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (752 bytes)
+[NET] received packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (1248 bytes)
+[ENC] parsed IKE_AUTH response 2 [ EF(1/2) ]
+[ENC] received fragment #1 of 2, waiting for complete IKE message
+[NET] received packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (682 bytes)
+[ENC] parsed IKE_AUTH response 2 [ EF(2/2) ]
+[ENC] received fragment #2 of 2, reassembled fragmented IKE message (1865 bytes)
+[ENC] parsed IKE_AUTH response 2 [ IDr CERT AUTH SA TSi TSr N(MOBIKE_SUP) N(ADD_4_ADDR) N(ADD_6_ADDR) N(ADD_6_ADDR) ]
+[IKE] received end entity cert "C=CH, O=strongSwan Project, CN=moon.strongswan.org"
+[CFG]   using certificate "C=CH, O=strongSwan Project, CN=moon.strongswan.org"
+[CFG]   using trusted ca certificate "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+[CFG]   reached self-signed root ca with a path length of 0
+[CFG] checking certificate status of "C=CH, O=strongSwan Project, CN=moon.strongswan.org"
+[CFG]   fetching crl from 'http://crl.strongswan.org/strongswan.crl' ...
+[CFG]   using trusted certificate "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+[CFG]   crl correctly signed by "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+[CFG]   crl is stale: since Nov 27 14:23:55 2026
+[CFG] certificate status is unknown, crl is stale
+[IKE] authentication of 'moon.strongswan.org' with RSA_EMSA_PSS_SHA2_256_SALT_32 successful
+[IKE] peer supports MOBIKE
+[IKE] IKE_SA home[1] established between 192.168.0.100[carol@strongswan.org]...192.168.0.1[moon.strongswan.org]
+[IKE] scheduling rekeying in 14321s
+[IKE] maximum IKE_SA lifetime 15761s
+[CFG] selected proposal: ESP:AES_GCM_16_256/NO_EXT_SEQ
+[IKE] CHILD_SA home{1} established with SPIs ca1f0fa8_i cd66ba47_o and TS 192.168.0.100/32 === 10.1.0.0/16
+initiate completed successfully
+
+
+TEST
+
+carol# swanctl --list-sas --raw 2> /dev/null | grep 'home.*state=ESTABLISHED.*child-sas.*state=INSTALLED' [YES]
+list-sa event {home {uniqueid=1 version=2 state=ESTABLISHED local-host=192.168.0.100 local-port=4500 local-id=carol@strongswan.org remote-host=192.168.0.1 remote-port=4500 remote-id=moon.strongswan.org initiator=yes initiator-spi=2d46246a745b2aac responder-spi=a39658cae647bd72 encr-alg=AES_GCM_16 encr-keysize=256 prf-alg=PRF_HMAC_SHA2_384 dh-group=CURVE_25519 ake1=ML_KEM_768 established=0 rekey-time=14321 child-sas {home-1 {name=home uniqueid=1 reqid=1 state=INSTALLED mode=TUNNEL protocol=ESP spi-in=ca1f0fa8 spi-out=cd66ba47 encr-alg=AES_GCM_16 encr-keysize=256 bytes-in=0 packets-in=0 bytes-out=0 packets-out=0 rekey-time=3290 life-time=3960 install-time=1 local-ts=[192.168.0.100/32] remote-ts=[10.1.0.0/16]}}}}
+
+moon# sh /etc/pqc-audit/start_probe.sh | grep 'PQCPOLL started' [YES]
+PQCPOLL started moon
+
+carol# python3 -B /etc/pqc-audit/probe_overlap.py carol | grep 'PQCPOLL' [YES]
+PQCPOLL CHANGE carol t=2838 phase=steady shape=[["home", "1", "ESTABLISHED", [["1", "INSTALLED"]]]]
+PQCPOLL SNAP carol n=0 t=2841 phase=steady [{"home": {"uniqueid": "1", "version": "2", "state": "ESTABLISHED", "local-host": "192.168.0.100", "local-port": "4500", "local-id": "carol@strongswan.org", "remote-host": "192.168.0.1", "remote-port": "4500", "remote-id": "moon.strongswan.org", "initiator": "yes", "initiator-spi": "2d46246a745b2aac", "responder-spi": "a39658cae647bd72", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "prf-alg": "PRF_HMAC_SHA2_384", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "established": "3", "rekey-time": "14318", "child-sas": {"home-1": {"name": "home", "uniqueid": "1", "reqid": "1", "state": "INSTALLED", "mode": "TUNNEL", "protocol": "ESP", "spi-in": "ca1f0fa8", "spi-out": "cd66ba47", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "bytes-in": "0", "packets-in": "0", "bytes-out": "0", "packets-out": "0", "rekey-time": "3287", "life-time": "3957", "install-time": "4", "local-ts": ["192.168.0.100/32"], "remote-ts": ["10.1.0.0/16"]}}}}]
+PQCPOLL EVENT carol t=3344 start child_rekey --child-id 1
+PQCPOLL CHANGE carol t=3395 phase=child_rekey shape=[["home", "1", "ESTABLISHED", [["1", "REKEYING"]]]]
+PQCPOLL SNAP carol n=1 t=3395 phase=child_rekey [{"home": {"uniqueid": "1", "version": "2", "state": "ESTABLISHED", "local-host": "192.168.0.100", "local-port": "4500", "local-id": "carol@strongswan.org", "remote-host": "192.168.0.1", "remote-port": "4500", "remote-id": "moon.strongswan.org", "initiator": "yes", "initiator-spi": "2d46246a745b2aac", "responder-spi": "a39658cae647bd72", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "prf-alg": "PRF_HMAC_SHA2_384", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "established": "3", "rekey-time": "14318", "tasks-active": ["CHILD_REKEY"], "child-sas": {"home-1": {"name": "home", "uniqueid": "1", "reqid": "1", "state": "REKEYING", "mode": "TUNNEL", "protocol": "ESP", "spi-in": "ca1f0fa8", "spi-out": "cd66ba47", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "bytes-in": "0", "packets-in": "0", "bytes-out": "0", "packets-out": "0", "rekey-time": "3287", "life-time": "3957", "install-time": "4", "local-ts": ["192.168.0.100/32"], "remote-ts": ["10.1.0.0/16"]}}}}]
+PQCPOLL CHANGE carol t=3423 phase=child_rekey shape=[["home", "1", "ESTABLISHED", [["1", "DELETING"], ["2", "INSTALLED"]]]]
+PQCPOLL SNAP carol n=2 t=3423 phase=child_rekey [{"home": {"uniqueid": "1", "version": "2", "state": "ESTABLISHED", "local-host": "192.168.0.100", "local-port": "4500", "local-id": "carol@strongswan.org", "remote-host": "192.168.0.1", "remote-port": "4500", "remote-id": "moon.strongswan.org", "initiator": "yes", "initiator-spi": "2d46246a745b2aac", "responder-spi": "a39658cae647bd72", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "prf-alg": "PRF_HMAC_SHA2_384", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "established": "3", "rekey-time": "14318", "tasks-active": ["CHILD_REKEY"], "child-sas": {"home-1": {"name": "home", "uniqueid": "1", "reqid": "1", "state": "DELETING", "mode": "TUNNEL", "protocol": "ESP", "spi-in": "ca1f0fa8", "spi-out": "cd66ba47", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "bytes-in": "0", "packets-in": "0", "bytes-out": "0", "packets-out": "0", "rekey-time": "3287", "life-time": "3957", "install-time": "4", "local-ts": ["192.168.0.100/32"], "remote-ts": ["10.1.0.0/16"]}, "home-2": {"name": "home", "uniqueid": "2", "reqid": "1", "state": "INSTALLED", "mode": "TUNNEL", "protocol": "ESP", "spi-in": "cd167f2f", "spi-out": "c2778557", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "bytes-in": "0", "packets-in": "0", "bytes-out": "0", "packets-out": "0", "rekey-time": "3397", "life-time": "3960", "install-time": "0", "local-ts": ["192.168.0.100/32"], "remote-ts": ["10.1.0.0/16"]}}}}]
+PQCPOLL CHANGE carol t=3445 phase=child_rekey shape=[["home", "1", "ESTABLISHED", [["1", "DELETED"], ["2", "INSTALLED"]]]]
+PQCPOLL SNAP carol n=3 t=3445 phase=child_rekey [{"home": {"uniqueid": "1", "version": "2", "state": "ESTABLISHED", "local-host": "192.168.0.100", "local-port": "4500", "local-id": "carol@strongswan.org", "remote-host": "192.168.0.1", "remote-port": "4500", "remote-id": "moon.strongswan.org", "initiator": "yes", "initiator-spi": "2d46246a745b2aac", "responder-spi": "a39658cae647bd72", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "prf-alg": "PRF_HMAC_SHA2_384", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "established": "3", "rekey-time": "14318", "child-sas": {"home-1": {"name": "home", "uniqueid": "1", "reqid": "1", "state": "DELETED", "mode": "TUNNEL", "protocol": "ESP", "spi-in": "ca1f0fa8", "spi-out": "cd66ba47", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "bytes-in": "0", "packets-in": "0", "bytes-out": "0", "packets-out": "0", "rekey-time": "3287", "life-time": "3957", "install-time": "4", "local-ts": ["192.168.0.100/32"], "remote-ts": ["10.1.0.0/16"]}, "home-2": {"name": "home", "uniqueid": "2", "reqid": "1", "state": "INSTALLED", "mode": "TUNNEL", "protocol": "ESP", "spi-in": "cd167f2f", "spi-out": "c2778557", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "bytes-in": "0", "packets-in": "0", "bytes-out": "0", "packets-out": "0", "rekey-time": "3397", "life-time": "3960", "install-time": "0", "local-ts": ["192.168.0.100/32"], "remote-ts": ["10.1.0.0/16"]}}}}]
+PQCPOLL CHANGE carol t=8425 phase=child_rekey shape=[["home", "1", "ESTABLISHED", [["2", "INSTALLED"]]]]
+PQCPOLL SNAP carol n=4 t=8425 phase=child_rekey [{"home": {"uniqueid": "1", "version": "2", "state": "ESTABLISHED", "local-host": "192.168.0.100", "local-port": "4500", "local-id": "carol@strongswan.org", "remote-host": "192.168.0.1", "remote-port": "4500", "remote-id": "moon.strongswan.org", "initiator": "yes", "initiator-spi": "2d46246a745b2aac", "responder-spi": "a39658cae647bd72", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "prf-alg": "PRF_HMAC_SHA2_384", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "established": "8", "rekey-time": "14313", "child-sas": {"home-2": {"name": "home", "uniqueid": "2", "reqid": "1", "state": "INSTALLED", "mode": "TUNNEL", "protocol": "ESP", "spi-in": "cd167f2f", "spi-out": "c2778557", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "bytes-in": "0", "packets-in": "0", "bytes-out": "0", "packets-out": "0", "rekey-time": "3392", "life-time": "3955", "install-time": "5", "local-ts": ["192.168.0.100/32"], "remote-ts": ["10.1.0.0/16"]}}}}]
+PQCPOLL EVENT carol rc=0 child_rekey rekey completed successfully
+PQCPOLL EVENT carol t=11361 start ike_rekey --ike-id 1
+PQCPOLL CHANGE carol t=11395 phase=ike_rekey shape=[["home", "1", "REKEYING", [["2", "INSTALLED"]]]]
+PQCPOLL SNAP carol n=5 t=11395 phase=ike_rekey [{"home": {"uniqueid": "1", "version": "2", "state": "REKEYING", "local-host": "192.168.0.100", "local-port": "4500", "local-id": "carol@strongswan.org", "remote-host": "192.168.0.1", "remote-port": "4500", "remote-id": "moon.strongswan.org", "initiator": "yes", "initiator-spi": "2d46246a745b2aac", "responder-spi": "a39658cae647bd72", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "prf-alg": "PRF_HMAC_SHA2_384", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "tasks-active": ["IKE_REKEY"], "child-sas": {"home-2": {"name": "home", "uniqueid": "2", "reqid": "1", "state": "INSTALLED", "mode": "TUNNEL", "protocol": "ESP", "spi-in": "cd167f2f", "spi-out": "c2778557", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "bytes-in": "0", "packets-in": "0", "bytes-out": "0", "packets-out": "0", "rekey-time": "3389", "life-time": "3952", "install-time": "8", "local-ts": ["192.168.0.100/32"], "remote-ts": ["10.1.0.0/16"]}}}}]
+PQCPOLL CHANGE carol t=11443 phase=ike_rekey shape=[["home", "2", "ESTABLISHED", [["2", "INSTALLED"]]], ["home", "1", "DELETING", []]]
+PQCPOLL SNAP carol n=6 t=11443 phase=ike_rekey [{"home": {"uniqueid": "2", "version": "2", "state": "ESTABLISHED", "local-host": "192.168.0.100", "local-port": "4500", "local-id": "carol@strongswan.org", "remote-host": "192.168.0.1", "remote-port": "4500", "remote-id": "moon.strongswan.org", "initiator": "yes", "initiator-spi": "4cb911cd112164aa", "responder-spi": "d7042cfe481a2d0a", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "prf-alg": "PRF_HMAC_SHA2_384", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "established": "0", "rekey-time": "13802", "child-sas": {"home-2": {"name": "home", "uniqueid": "2", "reqid": "1", "state": "INSTALLED", "mode": "TUNNEL", "protocol": "ESP", "spi-in": "cd167f2f", "spi-out": "c2778557", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "bytes-in": "0", "packets-in": "0", "bytes-out": "0", "packets-out": "0", "rekey-time": "3389", "life-time": "3952", "install-time": "8", "local-ts": ["192.168.0.100/32"], "remote-ts": ["10.1.0.0/16"]}}}}, {"home": {"uniqueid": "1", "version": "2", "state": "DELETING", "local-host": "192.168.0.100", "local-port": "4500", "local-id": "carol@strongswan.org", "remote-host": "192.168.0.1", "remote-port": "4500", "remote-id": "moon.strongswan.org", "initiator": "yes", "initiator-spi": "2d46246a745b2aac", "responder-spi": "a39658cae647bd72", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "prf-alg": "PRF_HMAC_SHA2_384", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "tasks-active": ["IKE_REKEY"], "child-sas": {}}}]
+PQCPOLL CHANGE carol t=11465 phase=ike_rekey shape=[["home", "2", "ESTABLISHED", [["2", "INSTALLED"]]]]
+PQCPOLL SNAP carol n=7 t=11465 phase=ike_rekey [{"home": {"uniqueid": "2", "version": "2", "state": "ESTABLISHED", "local-host": "192.168.0.100", "local-port": "4500", "local-id": "carol@strongswan.org", "remote-host": "192.168.0.1", "remote-port": "4500", "remote-id": "moon.strongswan.org", "initiator": "yes", "initiator-spi": "4cb911cd112164aa", "responder-spi": "d7042cfe481a2d0a", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "prf-alg": "PRF_HMAC_SHA2_384", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "established": "0", "rekey-time": "13802", "child-sas": {"home-2": {"name": "home", "uniqueid": "2", "reqid": "1", "state": "INSTALLED", "mode": "TUNNEL", "protocol": "ESP", "spi-in": "cd167f2f", "spi-out": "c2778557", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "bytes-in": "0", "packets-in": "0", "bytes-out": "0", "packets-out": "0", "rekey-time": "3389", "life-time": "3952", "install-time": "8", "local-ts": ["192.168.0.100/32"], "remote-ts": ["10.1.0.0/16"]}}}}]
+PQCPOLL EVENT carol rc=0 ike_rekey rekey completed successfully
+PQCPOLL END carol t=19367 shapes=8
+
+moon# sh /etc/pqc-audit/collect_probe.sh | grep 'PQCPOLL' [YES]
+PQCPOLL CHANGE moon t=11 phase=watch shape=[["rw", "1", "ESTABLISHED", [["1", "INSTALLED"]]]]
+PQCPOLL SNAP moon n=0 t=12 phase=watch [{"rw": {"uniqueid": "1", "version": "2", "state": "ESTABLISHED", "local-host": "192.168.0.1", "local-port": "4500", "local-id": "moon.strongswan.org", "remote-host": "192.168.0.100", "remote-port": "4500", "remote-id": "carol@strongswan.org", "initiator-spi": "2d46246a745b2aac", "responder-spi": "a39658cae647bd72", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "prf-alg": "PRF_HMAC_SHA2_384", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "established": "0", "rekey-time": "12964", "child-sas": {"net-1": {"name": "net", "uniqueid": "1", "reqid": "1", "state": "INSTALLED", "mode": "TUNNEL", "protocol": "ESP", "spi-in": "cd66ba47", "spi-out": "ca1f0fa8", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "bytes-in": "0", "packets-in": "0", "bytes-out": "0", "packets-out": "0", "rekey-time": "3423", "life-time": "3960", "install-time": "0", "local-ts": ["10.1.0.0/16"], "remote-ts": ["192.168.0.100/32"]}}}}]
+PQCPOLL CHANGE moon t=3224 phase=watch shape=[["rw", "1", "ESTABLISHED", [["1", "REKEYING"]]]]
+PQCPOLL SNAP moon n=1 t=3224 phase=watch [{"rw": {"uniqueid": "1", "version": "2", "state": "ESTABLISHED", "local-host": "192.168.0.1", "local-port": "4500", "local-id": "moon.strongswan.org", "remote-host": "192.168.0.100", "remote-port": "4500", "remote-id": "carol@strongswan.org", "initiator-spi": "2d46246a745b2aac", "responder-spi": "a39658cae647bd72", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "prf-alg": "PRF_HMAC_SHA2_384", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "established": "3", "rekey-time": "12961", "tasks-passive": ["CHILD_REKEY"], "child-sas": {"net-1": {"name": "net", "uniqueid": "1", "reqid": "1", "state": "REKEYING", "mode": "TUNNEL", "protocol": "ESP", "spi-in": "cd66ba47", "spi-out": "ca1f0fa8", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "bytes-in": "0", "packets-in": "0", "bytes-out": "0", "packets-out": "0", "rekey-time": "3420", "life-time": "3957", "install-time": "3", "local-ts": ["10.1.0.0/16"], "remote-ts": ["192.168.0.100/32"]}}}}]
+PQCPOLL CHANGE moon t=3258 phase=watch shape=[["rw", "1", "ESTABLISHED", [["1", "DELETED"], ["2", "INSTALLED"]]]]
+PQCPOLL SNAP moon n=2 t=3258 phase=watch [{"rw": {"uniqueid": "1", "version": "2", "state": "ESTABLISHED", "local-host": "192.168.0.1", "local-port": "4500", "local-id": "moon.strongswan.org", "remote-host": "192.168.0.100", "remote-port": "4500", "remote-id": "carol@strongswan.org", "initiator-spi": "2d46246a745b2aac", "responder-spi": "a39658cae647bd72", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "prf-alg": "PRF_HMAC_SHA2_384", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "established": "3", "rekey-time": "12961", "child-sas": {"net-1": {"name": "net", "uniqueid": "1", "reqid": "1", "state": "DELETED", "mode": "TUNNEL", "protocol": "ESP", "spi-in": "cd66ba47", "spi-out": "ca1f0fa8", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "bytes-in": "0", "packets-in": "0", "bytes-out": "0", "packets-out": "0", "rekey-time": "3420", "life-time": "3957", "install-time": "3", "local-ts": ["10.1.0.0/16"], "remote-ts": ["192.168.0.100/32"]}, "net-2": {"name": "net", "uniqueid": "2", "reqid": "1", "state": "INSTALLED", "mode": "TUNNEL", "protocol": "ESP", "spi-in": "c2778557", "spi-out": "cd167f2f", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "bytes-in": "0", "packets-in": "0", "bytes-out": "0", "packets-out": "0", "rekey-time": "3416", "life-time": "3960", "install-time": "0", "local-ts": ["10.1.0.0/16"], "remote-ts": ["192.168.0.100/32"]}}}}]
+PQCPOLL CHANGE moon t=8260 phase=watch shape=[["rw", "1", "ESTABLISHED", [["2", "INSTALLED"]]]]
+PQCPOLL SNAP moon n=3 t=8260 phase=watch [{"rw": {"uniqueid": "1", "version": "2", "state": "ESTABLISHED", "local-host": "192.168.0.1", "local-port": "4500", "local-id": "moon.strongswan.org", "remote-host": "192.168.0.100", "remote-port": "4500", "remote-id": "carol@strongswan.org", "initiator-spi": "2d46246a745b2aac", "responder-spi": "a39658cae647bd72", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "prf-alg": "PRF_HMAC_SHA2_384", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "established": "8", "rekey-time": "12956", "child-sas": {"net-2": {"name": "net", "uniqueid": "2", "reqid": "1", "state": "INSTALLED", "mode": "TUNNEL", "protocol": "ESP", "spi-in": "c2778557", "spi-out": "cd167f2f", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "bytes-in": "0", "packets-in": "0", "bytes-out": "0", "packets-out": "0", "rekey-time": "3411", "life-time": "3955", "install-time": "5", "local-ts": ["10.1.0.0/16"], "remote-ts": ["192.168.0.100/32"]}}}}]
+PQCPOLL CHANGE moon t=11275 phase=watch shape=[["rw", "1", "REKEYED", []]]
+PQCPOLL SNAP moon n=4 t=11275 phase=watch [{"rw": {"uniqueid": "1", "version": "2", "state": "REKEYED", "local-host": "192.168.0.1", "local-port": "4500", "local-id": "moon.strongswan.org", "remote-host": "192.168.0.100", "remote-port": "4500", "remote-id": "carol@strongswan.org", "initiator-spi": "2d46246a745b2aac", "responder-spi": "a39658cae647bd72", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "prf-alg": "PRF_HMAC_SHA2_384", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "child-sas": {}}}]
+PQCPOLL CHANGE moon t=11306 phase=watch shape=[["rw", "2", "ESTABLISHED", [["2", "INSTALLED"]]]]
+PQCPOLL SNAP moon n=5 t=11306 phase=watch [{"rw": {"uniqueid": "2", "version": "2", "state": "ESTABLISHED", "local-host": "192.168.0.1", "local-port": "4500", "local-id": "moon.strongswan.org", "remote-host": "192.168.0.100", "remote-port": "4500", "remote-id": "carol@strongswan.org", "initiator-spi": "4cb911cd112164aa", "responder-spi": "d7042cfe481a2d0a", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "prf-alg": "PRF_HMAC_SHA2_384", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "established": "0", "rekey-time": "12973", "child-sas": {"net-2": {"name": "net", "uniqueid": "2", "reqid": "1", "state": "INSTALLED", "mode": "TUNNEL", "protocol": "ESP", "spi-in": "c2778557", "spi-out": "cd167f2f", "encr-alg": "AES_GCM_16", "encr-keysize": "256", "dh-group": "CURVE_25519", "ake1": "ML_KEM_768", "bytes-in": "0", "packets-in": "0", "bytes-out": "0", "packets-out": "0", "rekey-time": "3408", "life-time": "3952", "install-time": "8", "local-ts": ["10.1.0.0/16"], "remote-ts": ["192.168.0.100/32"]}}}}]
+PQCPOLL END moon t=40011 shapes=6
+
+
+POST-TEST
+
+carol# swanctl --terminate --ike home
+[IKE] deleting IKE_SA home[2] between 192.168.0.100[carol@strongswan.org]...192.168.0.1[moon.strongswan.org]
+[IKE] sending DELETE for IKE_SA home[2]
+[ENC] generating INFORMATIONAL request 0 [ D ]
+[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (65 bytes)
+[NET] received packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (57 bytes)
+[ENC] parsed INFORMATIONAL response 0 [ ]
+[IKE] IKE_SA deleted
+terminate completed successfully
+
+carol# systemctl stop strongswan
+
+moon# systemctl stop strongswan
+
+moon# iptables-restore < /etc/iptables.flush
+
+carol# iptables-restore < /etc/iptables.flush
+
+moon# killall tcpdump
+

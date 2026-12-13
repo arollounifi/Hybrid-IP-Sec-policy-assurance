@@ -1,0 +1,4 @@
+exit=6
+--- stdout
+--- stderr
+pqc-audit: cannot query charon over VICI, no audit run: [Errno 13] Permission denied

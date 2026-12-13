@@ -1,14 +1,47 @@
+"""Run establishment attempts on the KVM host, with tc netem towards moon.
+
+    python3 scripts/run-establishment-block.py FIRST LAST [--testing-dir DIR] [--out DIR]
+
+For every attempt FIRST..LAST (1-100) it runs the six scenarios
+rw-pqc-bench-{classical,hybrid}[-delay50[-loss1]] once. The netem queue on
+the host interface moon-eth0 is set before each condition and reset at the
+end. The order of the conditions rotates with the attempt number and the order
+of the two profiles alternates. Each result is appended to
+OUT/measurements.jsonl, so an interrupted block can be run again: completed
+(rep, condition, profile) entries are skipped.
+
+The published attempts 11-100 were run with `11 20` and `21 100` and the
+defaults below. Since I12 each scenario also records the minimum RTT through
+the tunnel after the initiation (check_rtt.py); a value that does not fit the
+condition (tc netem missing or left over) stops the block, like a missing
+measurement. Attempts 1-10 came from three earlier campaigns, one per
+condition (see aggregate-establishment.py); the driver used for those was not
+kept. Needs sudo for do-tests and tc.
+"""
+
+import argparse
 import json
 import subprocess
 import sys
 from pathlib import Path
 
-first, last = map(int, sys.argv[1:3])
-if not 11 <= first <= last <= 100:
-    sys.exit("Usare numeri di prova tra 11 e 100.")
+parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+parser.add_argument("first", type=int)
+parser.add_argument("last", type=int)
+parser.add_argument("--testing-dir", type=Path,
+                    default=Path.home() / "strongswan-6.0.4/testing",
+                    help="strongSwan testing/ folder with the patch applied")
+parser.add_argument("--out", type=Path,
+                    default=Path.home() / "pqc-audit/results/benchmark-establishment-extension",
+                    help="folder for measurements.jsonl and the runner logs")
+args = parser.parse_args()
 
-testing = Path.home() / "strongswan-6.0.4/testing"
-out = Path.home() / "pqc-audit/results/benchmark-establishment-extension"
+first, last = args.first, args.last
+if not 1 <= first <= last <= 100:
+    sys.exit("Usare numeri di prova tra 1 e 100.")
+
+testing = args.testing_dir
+out = args.out
 out.mkdir(parents=True, exist_ok=True)
 dataset = out / "measurements.jsonl"
 
@@ -76,6 +109,12 @@ try:
                         raise ValueError("Etichetta della misura inattesa")
                     row.update(outcome=record["outcome"], elapsed_ms=record["elapsed_ms"],
                                returncode=record["returncode"])
+                    if "rtt_ms" in record:  # recorded since I12
+                        row.update(rtt_ms=record["rtt_ms"],
+                                   rtt_consistent=record["rtt_consistent"])
+                        if not record["rtt_consistent"]:
+                            raise ValueError(f"RTT minimo {record['rtt_ms']} ms "
+                                             f"incoerente con {label}: netem non applicato?")
                 except (OSError, ValueError, KeyError) as error:
                     row.update(outcome="missing_measurement", detail=str(error))
 

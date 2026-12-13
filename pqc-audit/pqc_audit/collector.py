@@ -37,6 +37,7 @@ def collect_child_sa(data):
         packets_out=to_int(data.get("packets-out")),
         local_ts=data.get("local-ts", []),
         remote_ts=data.get("remote-ts", []),
+        install_time=to_int(data.get("install-time")),
     )
 
 

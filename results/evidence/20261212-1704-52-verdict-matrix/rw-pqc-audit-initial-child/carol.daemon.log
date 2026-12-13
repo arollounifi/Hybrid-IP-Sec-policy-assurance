@@ -1,0 +1,79 @@
+Dec 12 16:05:21 carol systemd[1]: Starting strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using swanctl...
+Dec 12 16:05:21 carol charon-systemd: 00[DMN] Starting charon-systemd IKE daemon (strongSwan 6.0.4, Linux 6.18.0, x86_64)
+Dec 12 16:05:21 carol charon-systemd: 00[LIB] providers loaded by OpenSSL: legacy default
+Dec 12 16:05:21 carol charon-systemd: 00[LIB] loaded plugins: charon-systemd nonce pem pkcs1 ml openssl revocation constraints pubkey curl kernel-netlink socket-default updown vici
+Dec 12 16:05:21 carol charon-systemd: 00[JOB] spawning 16 worker threads
+Dec 12 16:05:21 carol charon-systemd: 01[CFG] loaded certificate 'C=CH, O=strongSwan Project, OU=Research, CN=carol@strongswan.org'
+Dec 12 16:05:21 carol charon-systemd: 15[CFG] loaded certificate 'C=CH, O=strongSwan Project, CN=strongSwan Root CA'
+Dec 12 16:05:21 carol charon-systemd: 05[CFG] loaded RSA private key
+Dec 12 16:05:21 carol charon-systemd: 14[CFG] added vici connection: home
+Dec 12 16:05:21 carol swanctl[10219]: loaded certificate from '/etc/swanctl/x509/carolCert.pem'
+Dec 12 16:05:21 carol swanctl[10219]: loaded certificate from '/etc/swanctl/x509ca/strongswanCert.pem'
+Dec 12 16:05:21 carol swanctl[10219]: loaded RSA key from '/etc/swanctl/rsa/carolKey.pem'
+Dec 12 16:05:21 carol swanctl[10219]: no authorities found, 0 unloaded
+Dec 12 16:05:21 carol swanctl[10219]: no pools found, 0 unloaded
+Dec 12 16:05:21 carol swanctl[10219]: loaded connection 'home'
+Dec 12 16:05:21 carol swanctl[10219]: successfully loaded 1 connections, 0 unloaded
+Dec 12 16:05:21 carol systemd[1]: Started strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using swanctl.
+Dec 12 16:05:21 carol charon-systemd: 05[CFG] vici initiate CHILD_SA 'home'
+Dec 12 16:05:21 carol charon-systemd: 13[IKE] initiating IKE_SA home[1] to 192.168.0.1
+Dec 12 16:05:21 carol charon-systemd: 13[ENC] generating IKE_SA_INIT request 0 [ SA KE No N(NATD_S_IP) N(NATD_D_IP) N(FRAG_SUP) N(HASH_ALG) N(REDIR_SUP) N(IKE_INT_SUP) ]
+Dec 12 16:05:21 carol charon-systemd: 13[NET] sending packet: from 192.168.0.100[500] to 192.168.0.1[500] (248 bytes)
+Dec 12 16:05:21 carol charon-systemd: 01[NET] received packet: from 192.168.0.1[500] to 192.168.0.100[500] (281 bytes)
+Dec 12 16:05:21 carol charon-systemd: 01[ENC] parsed IKE_SA_INIT response 0 [ SA KE No N(NATD_S_IP) N(NATD_D_IP) CERTREQ N(FRAG_SUP) N(HASH_ALG) N(CHDLESS_SUP) N(IKE_INT_SUP) N(MULT_AUTH) ]
+Dec 12 16:05:21 carol charon-systemd: 01[CFG] selected proposal: IKE:AES_GCM_16_256/PRF_HMAC_SHA2_384/CURVE_25519/KE1_ML_KEM_768
+Dec 12 16:05:21 carol charon-systemd: 01[IKE] received cert request for "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+Dec 12 16:05:21 carol charon-systemd: 01[ENC] generating IKE_INTERMEDIATE request 1 [ KE ]
+Dec 12 16:05:21 carol charon-systemd: 01[ENC] splitting IKE message (1249 bytes) into 2 fragments
+Dec 12 16:05:21 carol charon-systemd: 01[ENC] generating IKE_INTERMEDIATE request 1 [ EF(1/2) ]
+Dec 12 16:05:21 carol charon-systemd: 01[ENC] generating IKE_INTERMEDIATE request 1 [ EF(2/2) ]
+Dec 12 16:05:21 carol charon-systemd: 01[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (1248 bytes)
+Dec 12 16:05:21 carol charon-systemd: 01[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (66 bytes)
+Dec 12 16:05:21 carol charon-systemd: 02[NET] received packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (1153 bytes)
+Dec 12 16:05:21 carol charon-systemd: 02[ENC] parsed IKE_INTERMEDIATE response 1 [ KE ]
+Dec 12 16:05:21 carol charon-systemd: 02[IKE] sending cert request for "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+Dec 12 16:05:21 carol charon-systemd: 02[IKE] authentication of 'carol@strongswan.org' (myself) with RSA_EMSA_PSS_SHA2_256_SALT_32 successful
+Dec 12 16:05:21 carol charon-systemd: 02[IKE] sending end entity cert "C=CH, O=strongSwan Project, OU=Research, CN=carol@strongswan.org"
+Dec 12 16:05:21 carol charon-systemd: 02[IKE] establishing CHILD_SA home{1}
+Dec 12 16:05:21 carol charon-systemd: 02[ENC] generating IKE_AUTH request 2 [ IDi CERT N(INIT_CONTACT) CERTREQ IDr AUTH SA TSi TSr N(MOBIKE_SUP) N(ADD_6_ADDR) N(MULT_AUTH) N(EAP_ONLY) N(MSG_ID_SYN_SUP) ]
+Dec 12 16:05:21 carol charon-systemd: 02[ENC] splitting IKE message (1935 bytes) into 2 fragments
+Dec 12 16:05:21 carol charon-systemd: 02[ENC] generating IKE_AUTH request 2 [ EF(1/2) ]
+Dec 12 16:05:21 carol charon-systemd: 02[ENC] generating IKE_AUTH request 2 [ EF(2/2) ]
+Dec 12 16:05:21 carol charon-systemd: 02[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (1248 bytes)
+Dec 12 16:05:21 carol charon-systemd: 02[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (752 bytes)
+Dec 12 16:05:21 carol charon-systemd: 04[NET] received packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (1248 bytes)
+Dec 12 16:05:21 carol charon-systemd: 04[ENC] parsed IKE_AUTH response 2 [ EF(1/2) ]
+Dec 12 16:05:21 carol charon-systemd: 04[ENC] received fragment #1 of 2, waiting for complete IKE message
+Dec 12 16:05:21 carol charon-systemd: 16[NET] received packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (682 bytes)
+Dec 12 16:05:21 carol charon-systemd: 16[ENC] parsed IKE_AUTH response 2 [ EF(2/2) ]
+Dec 12 16:05:21 carol charon-systemd: 16[ENC] received fragment #2 of 2, reassembled fragmented IKE message (1865 bytes)
+Dec 12 16:05:21 carol charon-systemd: 16[ENC] parsed IKE_AUTH response 2 [ IDr CERT AUTH SA TSi TSr N(MOBIKE_SUP) N(ADD_4_ADDR) N(ADD_6_ADDR) N(ADD_6_ADDR) ]
+Dec 12 16:05:21 carol charon-systemd: 16[IKE] received end entity cert "C=CH, O=strongSwan Project, CN=moon.strongswan.org"
+Dec 12 16:05:21 carol charon-systemd: 16[CFG]   using certificate "C=CH, O=strongSwan Project, CN=moon.strongswan.org"
+Dec 12 16:05:21 carol charon-systemd: 16[CFG]   using trusted ca certificate "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+Dec 12 16:05:21 carol charon-systemd: 16[CFG]   reached self-signed root ca with a path length of 0
+Dec 12 16:05:21 carol charon-systemd: 16[CFG] checking certificate status of "C=CH, O=strongSwan Project, CN=moon.strongswan.org"
+Dec 12 16:05:21 carol charon-systemd: 16[CFG]   fetching crl from 'http://crl.strongswan.org/strongswan.crl' ...
+Dec 12 16:05:21 carol charon-systemd: 16[CFG]   using trusted certificate "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+Dec 12 16:05:21 carol charon-systemd: 16[CFG]   crl correctly signed by "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+Dec 12 16:05:21 carol charon-systemd: 16[CFG]   crl is stale: since Nov 27 14:23:55 2026
+Dec 12 16:05:21 carol charon-systemd: 16[CFG] certificate status is unknown, crl is stale
+Dec 12 16:05:21 carol charon-systemd: 16[IKE] authentication of 'moon.strongswan.org' with RSA_EMSA_PSS_SHA2_256_SALT_32 successful
+Dec 12 16:05:21 carol charon-systemd: 16[IKE] peer supports MOBIKE
+Dec 12 16:05:21 carol charon-systemd: 16[IKE] IKE_SA home[1] established between 192.168.0.100[carol@strongswan.org]...192.168.0.1[moon.strongswan.org]
+Dec 12 16:05:21 carol charon-systemd: 16[IKE] scheduling rekeying in 13924s
+Dec 12 16:05:21 carol charon-systemd: 16[IKE] maximum IKE_SA lifetime 15364s
+Dec 12 16:05:21 carol charon-systemd: 16[CFG] selected proposal: ESP:AES_GCM_16_256/NO_EXT_SEQ
+Dec 12 16:05:21 carol charon-systemd: 16[IKE] CHILD_SA home{1} established with SPIs ce15b483_i c090ed87_o and TS 192.168.0.100/32 === 10.1.0.0/16
+Dec 12 16:05:26 carol charon-systemd: 13[CFG] vici terminate IKE_SA 'home'
+Dec 12 16:05:26 carol charon-systemd: 14[IKE] deleting IKE_SA home[1] between 192.168.0.100[carol@strongswan.org]...192.168.0.1[moon.strongswan.org]
+Dec 12 16:05:26 carol charon-systemd: 14[IKE] sending DELETE for IKE_SA home[1]
+Dec 12 16:05:26 carol charon-systemd: 14[ENC] generating INFORMATIONAL request 3 [ D ]
+Dec 12 16:05:26 carol charon-systemd: 14[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (65 bytes)
+Dec 12 16:05:26 carol charon-systemd: 15[NET] received packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (57 bytes)
+Dec 12 16:05:26 carol charon-systemd: 15[ENC] parsed INFORMATIONAL response 3 [ ]
+Dec 12 16:05:26 carol charon-systemd: 15[IKE] IKE_SA deleted
+Dec 12 16:05:26 carol charon-systemd: 00[DMN] SIGTERM received, shutting down
+Dec 12 16:05:26 carol systemd[1]: Stopping strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using swanctl...
+Dec 12 16:05:26 carol systemd[1]: strongswan.service: Deactivated successfully.
+Dec 12 16:05:26 carol systemd[1]: Stopped strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using swanctl.

@@ -1,0 +1,12 @@
+# run-establishment-block.py 2 2 --out drv through the sudo shim (tc only logged)
+{"rep": 2, "condition": "baseline", "profile": "hybrid", "runner_status": 0, "runner_log": "drv/002-baseline-hybrid.log", "console": "/srv/strongswan-testing/testresults/20261212-1834-40/ikev2/rw-pqc-bench-hybrid/console.log", "outcome": "success", "elapsed_ms": 220.335, "returncode": 0, "rtt_ms": 1.325, "rtt_consistent": true}
+{"rep": 2, "condition": "baseline", "profile": "classical", "runner_status": 0, "runner_log": "drv/002-baseline-classical.log", "console": "/srv/strongswan-testing/testresults/20261212-1834-45/ikev2/rw-pqc-bench-classical/console.log", "outcome": "success", "elapsed_ms": 242.49, "returncode": 0, "rtt_ms": 1.095, "rtt_consistent": true}
+{"rep": 2, "condition": "delay50", "profile": "hybrid", "runner_status": 0, "runner_log": "drv/002-delay50-hybrid.log", "console": "/srv/strongswan-testing/testresults/20261212-1834-51/ikev2/rw-pqc-bench-hybrid-delay50/console.log", "outcome": "missing_measurement", "elapsed_ms": 235.326, "returncode": 0, "rtt_ms": 1.341, "rtt_consistent": false, "detail": "RTT minimo 1.341 ms incoerente con delay_50ms_to_moon: netem non applicato?"}
+# shim log
+sudo -v
+sudo tc qdisc replace dev moon-eth0 root handle 8007: noqueue
+sudo ./do-tests ikev2/rw-pqc-bench-hybrid
+sudo ./do-tests ikev2/rw-pqc-bench-classical
+sudo tc qdisc replace dev moon-eth0 root handle 7a10: netem delay 50ms
+sudo ./do-tests ikev2/rw-pqc-bench-hybrid-delay50
+sudo tc qdisc replace dev moon-eth0 root handle 8007: noqueue

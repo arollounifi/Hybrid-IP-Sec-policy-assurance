@@ -1,0 +1,61 @@
+exit=1
+--- stdout
+
+============================================================
+PQC-AUDIT — IKE SA #1 (home)
+============================================================
+State: ESTABLISHED
+CHILD SA #1, lifecycle stage: initial
+  VICI timers: IKE SA established 0 s ago, CHILD SA created 0 s ago (install-time, tolerance 2 s). VICI does not report which exchange created the CHILD SA.
+
+Initial key exchange
+  Expected : CURVE_25519
+  Observed : CURVE_25519
+  Verdict  : PASS
+  Reason   : Observed value matches the required policy.
+
+Additional key exchange
+  Expected : ML_KEM_1024
+  Observed : ML_KEM_768
+  Verdict  : FAIL
+  Reason   : Observed additional key exchanges do not match the policy.
+
+IKE encryption
+  Expected : AES_GCM_16
+  Observed : AES_GCM_16
+  Verdict  : PASS
+  Reason   : Observed value matches the required policy.
+
+IKE encryption key size
+  Expected : 256
+  Observed : 256
+  Verdict  : PASS
+  Reason   : Observed value matches the required policy.
+
+ESP encryption
+  Expected : AES_GCM_16
+  Observed : AES_GCM_16
+  Verdict  : PASS
+  Reason   : Observed value matches the required policy.
+
+ESP encryption key size
+  Expected : 256
+  Observed : 256
+  Verdict  : PASS
+  Reason   : Observed value matches the required policy.
+
+------------------------------------------------------------
+OVERALL POLICY VERDICT: FAIL
+------------------------------------------------------------
+
+Authentication (context, not part of the verdict)
+  Local  : carol@strongswan.org, public key, RSA 3072 bits (sha256WithRSAEncryption)
+  Remote : moon.strongswan.org, public key, RSA 3072 bits (sha256WithRSAEncryption)
+  Post-quantum authentication: NO
+  Limitation: VICI list-sas (strongSwan 6.0.4) does not report the authentication method or signature scheme used in IKE_AUTH; it is visible only in the charon log ('authentication of ... with <scheme> successful').
+  Limitation: VICI does not link certificates to an SA: the remote certificate is the certificate from list-certs whose subject or subjectAltName matches the negotiated remote identity.
+
+OVERALL RESULT (1 IKE SA in use): FAIL
+
+JSON report written to: /tmp/pqc-strict-exit-19_o9wu0/fail.json
+--- stderr

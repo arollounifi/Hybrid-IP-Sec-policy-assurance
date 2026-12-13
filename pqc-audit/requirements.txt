@@ -1,0 +1,6 @@
+# pqc-audit uses only the Python standard library plus strongSwan's VICI client.
+# On the KVM guests the client is the 6.0.4 one built from the checkout
+# (testing/scripts/recipes/013_strongswan.mk). PyPI's newest release is 6.0.3;
+# its vici/ package is byte-identical to src/libcharon/plugins/vici/python/vici
+# of the 6.0.4 checkout (only the version stamp differs).
+vici==6.0.3

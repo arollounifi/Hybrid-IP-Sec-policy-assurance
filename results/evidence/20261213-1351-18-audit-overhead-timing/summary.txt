@@ -1,0 +1,49 @@
+# pqc-audit CLI run time on a stable hybrid SA, bench ubu1, 2026-12-13 (host load 0.2-1.0)
+# Generated from the console logs in this folder. Times in ms.
+
+## 1. Delivered method (subprocess.run, stdout=DEVNULL, timeout=10): polled exit
+# CPython polls the child with sleeps of 1, 2, 4, ... ms capped at 50 ms, i.e. checks at ~1, 3, 7, 15, 31, 63, 113, 163, 213 ms.
+published 20261203-1611-15 (delivered tool): median 67.427, samples 64.448-67.76
+20261213-1342-31 (current tool, old script): median 67.439, samples [115.818, 116.656, 66.414, 64.665, 64.012, 66.415, 67.533, 67.344, 67.944, 118.103]
+20261213-1344-53 (current tool, old script): median 67.453, samples [114.893, 66.337, 64.334, 65.108, 67.921, 67.522, 67.577, 67.383, 67.536, 67.329]
+20261213-1345-08 (current tool, old script): median 116.403, samples [218.675, 117.961, 120.527, 117.31, 115.496, 115.471, 118.583, 68.1, 67.66, 67.55]
+all 40 samples above, by the last poll before them: {63: 29, 113: 10, 213: 1}; 1.0-7.5 ms after it
+
+## 2. A/B probe zz-overhead-ab: delivered vs current tool on the same SA, 20 runs per combination
+# polled = the delivered method; exact = Popen + blocking wait(); cached = exact without -B, warm PYTHONPYCACHEPREFIX; floor = python3 -B -c pass
+20261213-1344-21 [polled only (first version of the probe)]: current/polled 67.429 [64.206-116.502]; delivered/polled 67.329 [64.175-118.252]
+    PQCAB delta_ms=0.100 ratio=1.001
+20261213-1344-46 [polled only (first version of the probe)]: current/polled 67.395 [65.502-117.488]; delivered/polled 67.446 [64.216-68.8]
+    PQCAB delta_ms=-0.050 ratio=0.999
+20261213-1344-58 [polled only (first version of the probe)]: current/polled 67.456 [64.034-114.704]; delivered/polled 67.46 [64.179-68.007]
+    PQCAB delta_ms=-0.005 ratio=1.000
+20261213-1347-31 [polled+exact]: current/polled 118.174 [115.441-174.292]; current/exact 102.602 [86.663-141.261]; delivered/polled 117.1 [115.658-121.062]; delivered/exact 83.019 [69.264-99.97]
+    PQCAB exact current-delivered=19.583 ms ratio=1.236
+    PQCAB polled current-delivered=1.074 ms ratio=1.009
+20261213-1347-44 [polled+exact]: current/polled 119.102 [115.437-168.697]; current/exact 86.389 [79.103-113.108]; delivered/polled 69.438 [64.837-121.744]; delivered/exact 67.078 [62.729-85.827]
+    PQCAB exact current-delivered=19.312 ms ratio=1.288
+    PQCAB polled current-delivered=49.665 ms ratio=1.715
+20261213-1347-56 [polled+exact]: current/polled 118.431 [115.38-170.392]; current/exact 96.731 [82.262-146.459]; delivered/polled 117.753 [68.416-121.782]; delivered/exact 76.96 [64.22-113.456]
+    PQCAB exact current-delivered=19.770 ms ratio=1.257
+    PQCAB polled current-delivered=0.678 ms ratio=1.006
+20261213-1348-54 [cache]: current/exact 87.629 [84.198-128.436]; current/cached 79.492 [75.379-83.872]; delivered/exact 68.521 [66.039-70.898]; delivered/cached 66.415 [64.526-68.378]; floor/exact 14.309 [13.708-14.78]
+    PQCAB cached current-delivered=13.077 ms ratio=1.197
+    PQCAB exact current-delivered=19.108 ms ratio=1.279
+20261213-1349-08 [cache]: current/exact 85.683 [83.794-118.032]; current/cached 79.871 [76.646-98.061]; delivered/exact 68.109 [66.123-82.268]; delivered/cached 66.316 [63.889-84.884]; floor/exact 14.404 [13.69-15.066]
+    PQCAB cached current-delivered=13.555 ms ratio=1.204
+    PQCAB exact current-delivered=17.573 ms ratio=1.258
+20261213-1349-19 [cache]: current/exact 86.964 [83.646-131.284]; current/cached 79.779 [77.909-99.39]; delivered/exact 68.309 [66.063-98.597]; delivered/cached 65.9 [64.123-74.674]; floor/exact 14.299 [13.68-15.82]
+    PQCAB cached current-delivered=13.879 ms ratio=1.211
+    PQCAB exact current-delivered=18.654 ms ratio=1.273
+
+## 3. Profile, run 20261213-1350-20 (warm bytecode cache; -X importtime inflates import times)
+PQCPROF imports current total_ms=72.6 pqc_audit.collector=14.2 pqc_audit.vici_client=10.8 argparse=10.6 site=5.6 traceback=4.2 pqc_audit.policy_loader=4.2 shutil=4.0 hashlib=3.8 pqc_audit.auth=3.5 runpy=2.0 encodings=2.0 datetime=1.6
+PQCPROF imports delivered total_ms=65.8 pqc_audit.vici_client=23.4 argparse=10.1 pqc_audit.collector=8.1 site=7.7 shutil=2.9 pqc_audit.policy_loader=2.6 encodings=2.1 runpy=2.0 zipimport=1.6 pqc_audit.policy=1.4 _frozen_importlib_external=1.2 locale=1.1
+PQCPROF vici current {"list_sas": 0.707, "list_conns": 0.518, "list_certs": 1.474, "list_certs_all": 2.782, "session_open": 0.155}
+PQCPROF vici delivered {"list_sas": 0.678, "list_conns": 0.535, "list_certs": 1.351, "list_certs_all": 2.459, "session_open": 0.222}
+
+## 4. Scenario rw-pqc-bench-audit-overhead with the fixed measure_overhead.py (timing=blocking_wait), current tool
+20261213-1351-18: median 89.73, samples 85.436-96.272
+20261213-1351-28: median 86.132, samples 84.666-92.648
+20261213-1351-33: median 86.285, samples 83.979-125.053
+pooled 30 samples: median 86.678

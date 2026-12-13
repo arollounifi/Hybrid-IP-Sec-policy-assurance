@@ -1,0 +1,843 @@
+{
+ "source": "strongSwan 6.0.4 KVM, probe scenario zz-i07-overlap (copy of rw-pqc-bench-child-rekey), run 20261212-1633-22. carol (initiator) runs swanctl --rekey --child-id 1, then --ike-id 1, polling list-sas every 20 ms; moon (responder) only polls. Each entry is the first list-sas reply with that shape (listing order kept).",
+ "timeline_ms": {
+  "carol_steady": 2841,
+  "carol_child_rekeying": 3395,
+  "carol_child_old_deleting": 3423,
+  "carol_child_old_deleted": 3445,
+  "carol_child_done": 8425,
+  "carol_ike_rekeying": 11395,
+  "carol_ike_old_deleting": 11443,
+  "carol_ike_done": 11465,
+  "moon_steady": 12,
+  "moon_child_rekeying": 3224,
+  "moon_child_old_deleted": 3258,
+  "moon_child_done": 8260,
+  "moon_ike_old_rekeyed_only": 11275,
+  "moon_ike_done": 11306
+ },
+ "snapshots": {
+  "carol_steady": [
+   {
+    "home": {
+     "uniqueid": "1",
+     "version": "2",
+     "state": "ESTABLISHED",
+     "local-host": "192.168.0.100",
+     "local-port": "4500",
+     "local-id": "carol@strongswan.org",
+     "remote-host": "192.168.0.1",
+     "remote-port": "4500",
+     "remote-id": "moon.strongswan.org",
+     "initiator": "yes",
+     "initiator-spi": "2d46246a745b2aac",
+     "responder-spi": "a39658cae647bd72",
+     "encr-alg": "AES_GCM_16",
+     "encr-keysize": "256",
+     "prf-alg": "PRF_HMAC_SHA2_384",
+     "dh-group": "CURVE_25519",
+     "ake1": "ML_KEM_768",
+     "established": "3",
+     "rekey-time": "14318",
+     "child-sas": {
+      "home-1": {
+       "name": "home",
+       "uniqueid": "1",
+       "reqid": "1",
+       "state": "INSTALLED",
+       "mode": "TUNNEL",
+       "protocol": "ESP",
+       "spi-in": "ca1f0fa8",
+       "spi-out": "cd66ba47",
+       "encr-alg": "AES_GCM_16",
+       "encr-keysize": "256",
+       "bytes-in": "0",
+       "packets-in": "0",
+       "bytes-out": "0",
+       "packets-out": "0",
+       "rekey-time": "3287",
+       "life-time": "3957",
+       "install-time": "4",
+       "local-ts": [
+        "192.168.0.100/32"
+       ],
+       "remote-ts": [
+        "10.1.0.0/16"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "carol_child_rekeying": [
+   {
+    "home": {
+     "uniqueid": "1",
+     "version": "2",
+     "state": "ESTABLISHED",
+     "local-host": "192.168.0.100",
+     "local-port": "4500",
+     "local-id": "carol@strongswan.org",
+     "remote-host": "192.168.0.1",
+     "remote-port": "4500",
+     "remote-id": "moon.strongswan.org",
+     "initiator": "yes",
+     "initiator-spi": "2d46246a745b2aac",
+     "responder-spi": "a39658cae647bd72",
+     "encr-alg": "AES_GCM_16",
+     "encr-keysize": "256",
+     "prf-alg": "PRF_HMAC_SHA2_384",
+     "dh-group": "CURVE_25519",
+     "ake1": "ML_KEM_768",
+     "established": "3",
+     "rekey-time": "14318",
+     "tasks-active": [
+      "CHILD_REKEY"
+     ],
+     "child-sas": {
+      "home-1": {
+       "name": "home",
+       "uniqueid": "1",
+       "reqid": "1",
+       "state": "REKEYING",
+       "mode": "TUNNEL",
+       "protocol": "ESP",
+       "spi-in": "ca1f0fa8",
+       "spi-out": "cd66ba47",
+       "encr-alg": "AES_GCM_16",
+       "encr-keysize": "256",
+       "bytes-in": "0",
+       "packets-in": "0",
+       "bytes-out": "0",
+       "packets-out": "0",
+       "rekey-time": "3287",
+       "life-time": "3957",
+       "install-time": "4",
+       "local-ts": [
+        "192.168.0.100/32"
+       ],
+       "remote-ts": [
+        "10.1.0.0/16"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "carol_child_old_deleting": [
+   {
+    "home": {
+     "uniqueid": "1",
+     "version": "2",
+     "state": "ESTABLISHED",
+     "local-host": "192.168.0.100",
+     "local-port": "4500",
+     "local-id": "carol@strongswan.org",
+     "remote-host": "192.168.0.1",
+     "remote-port": "4500",
+     "remote-id": "moon.strongswan.org",
+     "initiator": "yes",
+     "initiator-spi": "2d46246a745b2aac",
+     "responder-spi": "a39658cae647bd72",
+     "encr-alg": "AES_GCM_16",
+     "encr-keysize": "256",
+     "prf-alg": "PRF_HMAC_SHA2_384",
+     "dh-group": "CURVE_25519",
+     "ake1": "ML_KEM_768",
+     "established": "3",
+     "rekey-time": "14318",
+     "tasks-active": [
+      "CHILD_REKEY"
+     ],
+     "child-sas": {
+      "home-1": {
+       "name": "home",
+       "uniqueid": "1",
+       "reqid": "1",
+       "state": "DELETING",
+       "mode": "TUNNEL",
+       "protocol": "ESP",
+       "spi-in": "ca1f0fa8",
+       "spi-out": "cd66ba47",
+       "encr-alg": "AES_GCM_16",
+       "encr-keysize": "256",
+       "bytes-in": "0",
+       "packets-in": "0",
+       "bytes-out": "0",
+       "packets-out": "0",
+       "rekey-time": "3287",
+       "life-time": "3957",
+       "install-time": "4",
+       "local-ts": [
+        "192.168.0.100/32"
+       ],
+       "remote-ts": [
+        "10.1.0.0/16"
+       ]
+      },
+      "home-2": {
+       "name": "home",
+       "uniqueid": "2",
+       "reqid": "1",
+       "state": "INSTALLED",
+       "mode": "TUNNEL",
+       "protocol": "ESP",
+       "spi-in": "cd167f2f",
+       "spi-out": "c2778557",
+       "encr-alg": "AES_GCM_16",
+       "encr-keysize": "256",
+       "dh-group": "CURVE_25519",
+       "ake1": "ML_KEM_768",
+       "bytes-in": "0",
+       "packets-in": "0",
+       "bytes-out": "0",
+       "packets-out": "0",
+       "rekey-time": "3397",
+       "life-time": "3960",
+       "install-time": "0",
+       "local-ts": [
+        "192.168.0.100/32"
+       ],
+       "remote-ts": [
+        "10.1.0.0/16"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "carol_child_old_deleted": [
+   {
+    "home": {
+     "uniqueid": "1",
+     "version": "2",
+     "state": "ESTABLISHED",
+     "local-host": "192.168.0.100",
+     "local-port": "4500",
+     "local-id": "carol@strongswan.org",
+     "remote-host": "192.168.0.1",
+     "remote-port": "4500",
+     "remote-id": "moon.strongswan.org",
+     "initiator": "yes",
+     "initiator-spi": "2d46246a745b2aac",
+     "responder-spi": "a39658cae647bd72",
+     "encr-alg": "AES_GCM_16",
+     "encr-keysize": "256",
+     "prf-alg": "PRF_HMAC_SHA2_384",
+     "dh-group": "CURVE_25519",
+     "ake1": "ML_KEM_768",
+     "established": "3",
+     "rekey-time": "14318",
+     "child-sas": {
+      "home-1": {
+       "name": "home",
+       "uniqueid": "1",
+       "reqid": "1",
+       "state": "DELETED",
+       "mode": "TUNNEL",
+       "protocol": "ESP",
+       "spi-in": "ca1f0fa8",
+       "spi-out": "cd66ba47",
+       "encr-alg": "AES_GCM_16",
+       "encr-keysize": "256",
+       "bytes-in": "0",
+       "packets-in": "0",
+       "bytes-out": "0",
+       "packets-out": "0",
+       "rekey-time": "3287",
+       "life-time": "3957",
+       "install-time": "4",
+       "local-ts": [
+        "192.168.0.100/32"
+       ],
+       "remote-ts": [
+        "10.1.0.0/16"
+       ]
+      },
+      "home-2": {
+       "name": "home",
+       "uniqueid": "2",
+       "reqid": "1",
+       "state": "INSTALLED",
+       "mode": "TUNNEL",
+       "protocol": "ESP",
+       "spi-in": "cd167f2f",
+       "spi-out": "c2778557",
+       "encr-alg": "AES_GCM_16",
+       "encr-keysize": "256",
+       "dh-group": "CURVE_25519",
+       "ake1": "ML_KEM_768",
+       "bytes-in": "0",
+       "packets-in": "0",
+       "bytes-out": "0",
+       "packets-out": "0",
+       "rekey-time": "3397",
+       "life-time": "3960",
+       "install-time": "0",
+       "local-ts": [
+        "192.168.0.100/32"
+       ],
+       "remote-ts": [
+        "10.1.0.0/16"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "carol_child_done": [
+   {
+    "home": {
+     "uniqueid": "1",
+     "version": "2",
+     "state": "ESTABLISHED",
+     "local-host": "192.168.0.100",
+     "local-port": "4500",
+     "local-id": "carol@strongswan.org",
+     "remote-host": "192.168.0.1",
+     "remote-port": "4500",
+     "remote-id": "moon.strongswan.org",
+     "initiator": "yes",
+     "initiator-spi": "2d46246a745b2aac",
+     "responder-spi": "a39658cae647bd72",
+     "encr-alg": "AES_GCM_16",
+     "encr-keysize": "256",
+     "prf-alg": "PRF_HMAC_SHA2_384",
+     "dh-group": "CURVE_25519",
+     "ake1": "ML_KEM_768",
+     "established": "8",
+     "rekey-time": "14313",
+     "child-sas": {
+      "home-2": {
+       "name": "home",
+       "uniqueid": "2",
+       "reqid": "1",
+       "state": "INSTALLED",
+       "mode": "TUNNEL",
+       "protocol": "ESP",
+       "spi-in": "cd167f2f",
+       "spi-out": "c2778557",
+       "encr-alg": "AES_GCM_16",
+       "encr-keysize": "256",
+       "dh-group": "CURVE_25519",
+       "ake1": "ML_KEM_768",
+       "bytes-in": "0",
+       "packets-in": "0",
+       "bytes-out": "0",
+       "packets-out": "0",
+       "rekey-time": "3392",
+       "life-time": "3955",
+       "install-time": "5",
+       "local-ts": [
+        "192.168.0.100/32"
+       ],
+       "remote-ts": [
+        "10.1.0.0/16"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "carol_ike_rekeying": [
+   {
+    "home": {
+     "uniqueid": "1",
+     "version": "2",
+     "state": "REKEYING",
+     "local-host": "192.168.0.100",
+     "local-port": "4500",
+     "local-id": "carol@strongswan.org",
+     "remote-host": "192.168.0.1",
+     "remote-port": "4500",
+     "remote-id": "moon.strongswan.org",
+     "initiator": "yes",
+     "initiator-spi": "2d46246a745b2aac",
+     "responder-spi": "a39658cae647bd72",
+     "encr-alg": "AES_GCM_16",
+     "encr-keysize": "256",
+     "prf-alg": "PRF_HMAC_SHA2_384",
+     "dh-group": "CURVE_25519",
+     "ake1": "ML_KEM_768",
+     "tasks-active": [
+      "IKE_REKEY"
+     ],
+     "child-sas": {
+      "home-2": {
+       "name": "home",
+       "uniqueid": "2",
+       "reqid": "1",
+       "state": "INSTALLED",
+       "mode": "TUNNEL",
+       "protocol": "ESP",
+       "spi-in": "cd167f2f",
+       "spi-out": "c2778557",
+       "encr-alg": "AES_GCM_16",
+       "encr-keysize": "256",
+       "dh-group": "CURVE_25519",
+       "ake1": "ML_KEM_768",
+       "bytes-in": "0",
+       "packets-in": "0",
+       "bytes-out": "0",
+       "packets-out": "0",
+       "rekey-time": "3389",
+       "life-time": "3952",
+       "install-time": "8",
+       "local-ts": [
+        "192.168.0.100/32"
+       ],
+       "remote-ts": [
+        "10.1.0.0/16"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "carol_ike_old_deleting": [
+   {
+    "home": {
+     "uniqueid": "2",
+     "version": "2",
+     "state": "ESTABLISHED",
+     "local-host": "192.168.0.100",
+     "local-port": "4500",
+     "local-id": "carol@strongswan.org",
+     "remote-host": "192.168.0.1",
+     "remote-port": "4500",
+     "remote-id": "moon.strongswan.org",
+     "initiator": "yes",
+     "initiator-spi": "4cb911cd112164aa",
+     "responder-spi": "d7042cfe481a2d0a",
+     "encr-alg": "AES_GCM_16",
+     "encr-keysize": "256",
+     "prf-alg": "PRF_HMAC_SHA2_384",
+     "dh-group": "CURVE_25519",
+     "ake1": "ML_KEM_768",
+     "established": "0",
+     "rekey-time": "13802",
+     "child-sas": {
+      "home-2": {
+       "name": "home",
+       "uniqueid": "2",
+       "reqid": "1",
+       "state": "INSTALLED",
+       "mode": "TUNNEL",
+       "protocol": "ESP",
+       "spi-in": "cd167f2f",
+       "spi-out": "c2778557",
+       "encr-alg": "AES_GCM_16",
+       "encr-keysize": "256",
+       "dh-group": "CURVE_25519",
+       "ake1": "ML_KEM_768",
+       "bytes-in": "0",
+       "packets-in": "0",
+       "bytes-out": "0",
+       "packets-out": "0",
+       "rekey-time": "3389",
+       "life-time": "3952",
+       "install-time": "8",
+       "local-ts": [
+        "192.168.0.100/32"
+       ],
+       "remote-ts": [
+        "10.1.0.0/16"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "home": {
+     "uniqueid": "1",
+     "version": "2",
+     "state": "DELETING",
+     "local-host": "192.168.0.100",
+     "local-port": "4500",
+     "local-id": "carol@strongswan.org",
+     "remote-host": "192.168.0.1",
+     "remote-port": "4500",
+     "remote-id": "moon.strongswan.org",
+     "initiator": "yes",
+     "initiator-spi": "2d46246a745b2aac",
+     "responder-spi": "a39658cae647bd72",
+     "encr-alg": "AES_GCM_16",
+     "encr-keysize": "256",
+     "prf-alg": "PRF_HMAC_SHA2_384",
+     "dh-group": "CURVE_25519",
+     "ake1": "ML_KEM_768",
+     "tasks-active": [
+      "IKE_REKEY"
+     ],
+     "child-sas": {}
+    }
+   }
+  ],
+  "carol_ike_done": [
+   {
+    "home": {
+     "uniqueid": "2",
+     "version": "2",
+     "state": "ESTABLISHED",
+     "local-host": "192.168.0.100",
+     "local-port": "4500",
+     "local-id": "carol@strongswan.org",
+     "remote-host": "192.168.0.1",
+     "remote-port": "4500",
+     "remote-id": "moon.strongswan.org",
+     "initiator": "yes",
+     "initiator-spi": "4cb911cd112164aa",
+     "responder-spi": "d7042cfe481a2d0a",
+     "encr-alg": "AES_GCM_16",
+     "encr-keysize": "256",
+     "prf-alg": "PRF_HMAC_SHA2_384",
+     "dh-group": "CURVE_25519",
+     "ake1": "ML_KEM_768",
+     "established": "0",
+     "rekey-time": "13802",
+     "child-sas": {
+      "home-2": {
+       "name": "home",
+       "uniqueid": "2",
+       "reqid": "1",
+       "state": "INSTALLED",
+       "mode": "TUNNEL",
+       "protocol": "ESP",
+       "spi-in": "cd167f2f",
+       "spi-out": "c2778557",
+       "encr-alg": "AES_GCM_16",
+       "encr-keysize": "256",
+       "dh-group": "CURVE_25519",
+       "ake1": "ML_KEM_768",
+       "bytes-in": "0",
+       "packets-in": "0",
+       "bytes-out": "0",
+       "packets-out": "0",
+       "rekey-time": "3389",
+       "life-time": "3952",
+       "install-time": "8",
+       "local-ts": [
+        "192.168.0.100/32"
+       ],
+       "remote-ts": [
+        "10.1.0.0/16"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "moon_steady": [
+   {
+    "rw": {
+     "uniqueid": "1",
+     "version": "2",
+     "state": "ESTABLISHED",
+     "local-host": "192.168.0.1",
+     "local-port": "4500",
+     "local-id": "moon.strongswan.org",
+     "remote-host": "192.168.0.100",
+     "remote-port": "4500",
+     "remote-id": "carol@strongswan.org",
+     "initiator-spi": "2d46246a745b2aac",
+     "responder-spi": "a39658cae647bd72",
+     "encr-alg": "AES_GCM_16",
+     "encr-keysize": "256",
+     "prf-alg": "PRF_HMAC_SHA2_384",
+     "dh-group": "CURVE_25519",
+     "ake1": "ML_KEM_768",
+     "established": "0",
+     "rekey-time": "12964",
+     "child-sas": {
+      "net-1": {
+       "name": "net",
+       "uniqueid": "1",
+       "reqid": "1",
+       "state": "INSTALLED",
+       "mode": "TUNNEL",
+       "protocol": "ESP",
+       "spi-in": "cd66ba47",
+       "spi-out": "ca1f0fa8",
+       "encr-alg": "AES_GCM_16",
+       "encr-keysize": "256",
+       "bytes-in": "0",
+       "packets-in": "0",
+       "bytes-out": "0",
+       "packets-out": "0",
+       "rekey-time": "3423",
+       "life-time": "3960",
+       "install-time": "0",
+       "local-ts": [
+        "10.1.0.0/16"
+       ],
+       "remote-ts": [
+        "192.168.0.100/32"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "moon_child_rekeying": [
+   {
+    "rw": {
+     "uniqueid": "1",
+     "version": "2",
+     "state": "ESTABLISHED",
+     "local-host": "192.168.0.1",
+     "local-port": "4500",
+     "local-id": "moon.strongswan.org",
+     "remote-host": "192.168.0.100",
+     "remote-port": "4500",
+     "remote-id": "carol@strongswan.org",
+     "initiator-spi": "2d46246a745b2aac",
+     "responder-spi": "a39658cae647bd72",
+     "encr-alg": "AES_GCM_16",
+     "encr-keysize": "256",
+     "prf-alg": "PRF_HMAC_SHA2_384",
+     "dh-group": "CURVE_25519",
+     "ake1": "ML_KEM_768",
+     "established": "3",
+     "rekey-time": "12961",
+     "tasks-passive": [
+      "CHILD_REKEY"
+     ],
+     "child-sas": {
+      "net-1": {
+       "name": "net",
+       "uniqueid": "1",
+       "reqid": "1",
+       "state": "REKEYING",
+       "mode": "TUNNEL",
+       "protocol": "ESP",
+       "spi-in": "cd66ba47",
+       "spi-out": "ca1f0fa8",
+       "encr-alg": "AES_GCM_16",
+       "encr-keysize": "256",
+       "bytes-in": "0",
+       "packets-in": "0",
+       "bytes-out": "0",
+       "packets-out": "0",
+       "rekey-time": "3420",
+       "life-time": "3957",
+       "install-time": "3",
+       "local-ts": [
+        "10.1.0.0/16"
+       ],
+       "remote-ts": [
+        "192.168.0.100/32"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "moon_child_old_deleted": [
+   {
+    "rw": {
+     "uniqueid": "1",
+     "version": "2",
+     "state": "ESTABLISHED",
+     "local-host": "192.168.0.1",
+     "local-port": "4500",
+     "local-id": "moon.strongswan.org",
+     "remote-host": "192.168.0.100",
+     "remote-port": "4500",
+     "remote-id": "carol@strongswan.org",
+     "initiator-spi": "2d46246a745b2aac",
+     "responder-spi": "a39658cae647bd72",
+     "encr-alg": "AES_GCM_16",
+     "encr-keysize": "256",
+     "prf-alg": "PRF_HMAC_SHA2_384",
+     "dh-group": "CURVE_25519",
+     "ake1": "ML_KEM_768",
+     "established": "3",
+     "rekey-time": "12961",
+     "child-sas": {
+      "net-1": {
+       "name": "net",
+       "uniqueid": "1",
+       "reqid": "1",
+       "state": "DELETED",
+       "mode": "TUNNEL",
+       "protocol": "ESP",
+       "spi-in": "cd66ba47",
+       "spi-out": "ca1f0fa8",
+       "encr-alg": "AES_GCM_16",
+       "encr-keysize": "256",
+       "bytes-in": "0",
+       "packets-in": "0",
+       "bytes-out": "0",
+       "packets-out": "0",
+       "rekey-time": "3420",
+       "life-time": "3957",
+       "install-time": "3",
+       "local-ts": [
+        "10.1.0.0/16"
+       ],
+       "remote-ts": [
+        "192.168.0.100/32"
+       ]
+      },
+      "net-2": {
+       "name": "net",
+       "uniqueid": "2",
+       "reqid": "1",
+       "state": "INSTALLED",
+       "mode": "TUNNEL",
+       "protocol": "ESP",
+       "spi-in": "c2778557",
+       "spi-out": "cd167f2f",
+       "encr-alg": "AES_GCM_16",
+       "encr-keysize": "256",
+       "dh-group": "CURVE_25519",
+       "ake1": "ML_KEM_768",
+       "bytes-in": "0",
+       "packets-in": "0",
+       "bytes-out": "0",
+       "packets-out": "0",
+       "rekey-time": "3416",
+       "life-time": "3960",
+       "install-time": "0",
+       "local-ts": [
+        "10.1.0.0/16"
+       ],
+       "remote-ts": [
+        "192.168.0.100/32"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "moon_child_done": [
+   {
+    "rw": {
+     "uniqueid": "1",
+     "version": "2",
+     "state": "ESTABLISHED",
+     "local-host": "192.168.0.1",
+     "local-port": "4500",
+     "local-id": "moon.strongswan.org",
+     "remote-host": "192.168.0.100",
+     "remote-port": "4500",
+     "remote-id": "carol@strongswan.org",
+     "initiator-spi": "2d46246a745b2aac",
+     "responder-spi": "a39658cae647bd72",
+     "encr-alg": "AES_GCM_16",
+     "encr-keysize": "256",
+     "prf-alg": "PRF_HMAC_SHA2_384",
+     "dh-group": "CURVE_25519",
+     "ake1": "ML_KEM_768",
+     "established": "8",
+     "rekey-time": "12956",
+     "child-sas": {
+      "net-2": {
+       "name": "net",
+       "uniqueid": "2",
+       "reqid": "1",
+       "state": "INSTALLED",
+       "mode": "TUNNEL",
+       "protocol": "ESP",
+       "spi-in": "c2778557",
+       "spi-out": "cd167f2f",
+       "encr-alg": "AES_GCM_16",
+       "encr-keysize": "256",
+       "dh-group": "CURVE_25519",
+       "ake1": "ML_KEM_768",
+       "bytes-in": "0",
+       "packets-in": "0",
+       "bytes-out": "0",
+       "packets-out": "0",
+       "rekey-time": "3411",
+       "life-time": "3955",
+       "install-time": "5",
+       "local-ts": [
+        "10.1.0.0/16"
+       ],
+       "remote-ts": [
+        "192.168.0.100/32"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "moon_ike_old_rekeyed_only": [
+   {
+    "rw": {
+     "uniqueid": "1",
+     "version": "2",
+     "state": "REKEYED",
+     "local-host": "192.168.0.1",
+     "local-port": "4500",
+     "local-id": "moon.strongswan.org",
+     "remote-host": "192.168.0.100",
+     "remote-port": "4500",
+     "remote-id": "carol@strongswan.org",
+     "initiator-spi": "2d46246a745b2aac",
+     "responder-spi": "a39658cae647bd72",
+     "encr-alg": "AES_GCM_16",
+     "encr-keysize": "256",
+     "prf-alg": "PRF_HMAC_SHA2_384",
+     "dh-group": "CURVE_25519",
+     "ake1": "ML_KEM_768",
+     "child-sas": {}
+    }
+   }
+  ],
+  "moon_ike_done": [
+   {
+    "rw": {
+     "uniqueid": "2",
+     "version": "2",
+     "state": "ESTABLISHED",
+     "local-host": "192.168.0.1",
+     "local-port": "4500",
+     "local-id": "moon.strongswan.org",
+     "remote-host": "192.168.0.100",
+     "remote-port": "4500",
+     "remote-id": "carol@strongswan.org",
+     "initiator-spi": "4cb911cd112164aa",
+     "responder-spi": "d7042cfe481a2d0a",
+     "encr-alg": "AES_GCM_16",
+     "encr-keysize": "256",
+     "prf-alg": "PRF_HMAC_SHA2_384",
+     "dh-group": "CURVE_25519",
+     "ake1": "ML_KEM_768",
+     "established": "0",
+     "rekey-time": "12973",
+     "child-sas": {
+      "net-2": {
+       "name": "net",
+       "uniqueid": "2",
+       "reqid": "1",
+       "state": "INSTALLED",
+       "mode": "TUNNEL",
+       "protocol": "ESP",
+       "spi-in": "c2778557",
+       "spi-out": "cd167f2f",
+       "encr-alg": "AES_GCM_16",
+       "encr-keysize": "256",
+       "dh-group": "CURVE_25519",
+       "ake1": "ML_KEM_768",
+       "bytes-in": "0",
+       "packets-in": "0",
+       "bytes-out": "0",
+       "packets-out": "0",
+       "rekey-time": "3408",
+       "life-time": "3952",
+       "install-time": "8",
+       "local-ts": [
+        "10.1.0.0/16"
+       ],
+       "remote-ts": [
+        "192.168.0.100/32"
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

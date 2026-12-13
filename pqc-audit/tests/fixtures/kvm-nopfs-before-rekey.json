@@ -1,0 +1,55 @@
+{
+ "source": "strongSwan 6.0.4 KVM, scenario rw-pqc-audit-child-rekey-nopfs (probe copy zz-i06-capture), run 20261212-1116-04, host carol, before the CHILD rekey",
+ "list_sas": [
+  {
+   "home": {
+    "uniqueid": "1",
+    "version": "2",
+    "state": "ESTABLISHED",
+    "local-host": "192.168.0.100",
+    "local-port": "4500",
+    "local-id": "carol@strongswan.org",
+    "remote-host": "192.168.0.1",
+    "remote-port": "4500",
+    "remote-id": "moon.strongswan.org",
+    "initiator": "yes",
+    "initiator-spi": "d8aaf81f52c2b661",
+    "responder-spi": "ba76c098abde64ce",
+    "encr-alg": "AES_GCM_16",
+    "encr-keysize": "256",
+    "prf-alg": "PRF_HMAC_SHA2_384",
+    "dh-group": "CURVE_25519",
+    "ake1": "ML_KEM_768",
+    "established": "4",
+    "rekey-time": "13623",
+    "child-sas": {
+     "home-1": {
+      "name": "home",
+      "uniqueid": "1",
+      "reqid": "1",
+      "state": "INSTALLED",
+      "mode": "TUNNEL",
+      "protocol": "ESP",
+      "spi-in": "c086f0ee",
+      "spi-out": "cf04f7e9",
+      "encr-alg": "AES_GCM_16",
+      "encr-keysize": "256",
+      "bytes-in": "0",
+      "packets-in": "0",
+      "bytes-out": "0",
+      "packets-out": "0",
+      "rekey-time": "3292",
+      "life-time": "3956",
+      "install-time": "4",
+      "local-ts": [
+       "192.168.0.100/32"
+      ],
+      "remote-ts": [
+       "10.1.0.0/16"
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

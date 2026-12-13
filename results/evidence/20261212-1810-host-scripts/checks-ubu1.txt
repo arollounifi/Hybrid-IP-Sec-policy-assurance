@@ -1,0 +1,24 @@
+# aggregate-establishment.py --out out on ubu1, then cmp
+a07bdd3104370fb57cb08857b2e946ee24e05543a3b6af0dfbb9ee8eb83a9cdb  out/benchmark-establishment-600.csv
+c0923c74feaaa67a5519e021b9dbbc0c60ef1738ea62b393aee2e9735a94b30e  out/benchmark-establishment-60.csv
+9f3b1c60cb9222a20f33341667e44d8b499b9c5c28f890773f7f7e2280d8ee97  out/benchmark-establishment-summary.csv
+identical: ~/pqc-audit/results/benchmark-establishment-60.csv
+identical: ~/pqc-audit/results/benchmark-establishment-600.csv
+identical: ~/pqc-audit/results/benchmark-establishment-summary.csv
+identical: delivered results/performance/benchmark-establishment-600.csv (commit 3c9723c)
+identical: delivered results/performance/benchmark-establishment-summary.csv (commit 3c9723c)
+identical after verdicts.py harvest: results/performance/benchmark-establishment-600.csv (Delivery v2)
+identical after verdicts.py harvest: results/performance/benchmark-rekey-20.jsonl (Delivery v2)
+identical: archive-audit-overhead.py 20261203-1611-15 -> audit-overhead.json
+
+# run-establishment-block.py 1 1 --out drv (sudo shim, tc not executed: delay/loss rows are NOT measurements)
+1 delay50_loss1 classical success 0 20261212-1808-17
+1 delay50_loss1 hybrid success 0 20261212-1808-21
+1 baseline classical success 0 20261212-1808-25
+1 baseline hybrid success 0 20261212-1808-29
+1 delay50 classical success 0 20261212-1808-33
+1 delay50 hybrid success 0 20261212-1808-37
+
+# run-rekey-campaign.py --reps 1 --out rk (sudo shim)
+1 ike success 0
+1 child success 0

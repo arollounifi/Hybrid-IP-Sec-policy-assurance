@@ -1,0 +1,19 @@
+{
+  "profile": "hybrid",
+  "operation": "audit_cli_on_stable_sa",
+  "samples_ms": [
+    96.272,
+    90.329,
+    93.722,
+    92.899,
+    88.126,
+    86.425,
+    90.109,
+    85.436,
+    89.35,
+    85.606
+  ],
+  "median_ms": 89.73,
+  "policy": "PASS",
+  "timing": "blocking_wait"
+}

@@ -1,0 +1,20 @@
+# Run 20261212-1831-12 on ubu1, no tc netem on the host (it cannot be set by the bench user).
+# Baseline scenarios: RTT consistent, PASS. Delay scenarios: fail only on the check_rtt.py line.
+rw-pqc-bench-classical fails=0
+  PQC_BENCH {"profile": "classical", "condition": "no_added_impairment", "operation": "establishment", "outcome": "success", "elapsed_ms": 242.089, "returncode": 0, "rtt_ms": 1.181, "rtt_consistent": true}
+  PQC_RTT_CONSISTENT condition=no_added_impairment rtt_min_ms=1.232
+rw-pqc-bench-hybrid fails=0
+  PQC_BENCH {"profile": "hybrid", "condition": "no_added_impairment", "operation": "establishment", "outcome": "success", "elapsed_ms": 285.821, "returncode": 0, "rtt_ms": 1.088, "rtt_consistent": true}
+  PQC_RTT_CONSISTENT condition=no_added_impairment rtt_min_ms=1.054
+rw-pqc-bench-classical-delay50 fails=1
+  PQC_BENCH {"profile": "classical", "condition": "delay_50ms_to_moon", "operation": "establishment", "outcome": "success", "elapsed_ms": 296.569, "returncode": 0, "rtt_ms": 1.34, "rtt_consistent": false}
+  RTT minimo verso alice 1.131 ms incoerente con la condizione delay_50ms_to_moon (soglia 25.0 ms): netem assente o non rimosso sull'host?
+rw-pqc-bench-hybrid-delay50 fails=1
+  PQC_BENCH {"profile": "hybrid", "condition": "delay_50ms_to_moon", "operation": "establishment", "outcome": "success", "elapsed_ms": 241.648, "returncode": 0, "rtt_ms": 1.243, "rtt_consistent": false}
+  RTT minimo verso alice 1.273 ms incoerente con la condizione delay_50ms_to_moon (soglia 25.0 ms): netem assente o non rimosso sull'host?
+rw-pqc-bench-classical-delay50-loss1 fails=1
+  PQC_BENCH {"profile": "classical", "condition": "delay_50ms_loss_1pct_to_moon", "operation": "establishment", "outcome": "success", "elapsed_ms": 373.928, "returncode": 0, "rtt_ms": 1.464, "rtt_consistent": false}
+  RTT minimo verso alice 0.97 ms incoerente con la condizione delay_50ms_loss_1pct_to_moon (soglia 25.0 ms): netem assente o non rimosso sull'host?
+rw-pqc-bench-hybrid-delay50-loss1 fails=1
+  PQC_BENCH {"profile": "hybrid", "condition": "delay_50ms_loss_1pct_to_moon", "operation": "establishment", "outcome": "success", "elapsed_ms": 266.383, "returncode": 0, "rtt_ms": 1.243, "rtt_consistent": false}
+  RTT minimo verso alice 1.061 ms incoerente con la condizione delay_50ms_loss_1pct_to_moon (soglia 25.0 ms): netem assente o non rimosso sull'host?

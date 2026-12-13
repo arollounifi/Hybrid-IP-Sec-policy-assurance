@@ -1,0 +1,6 @@
+scope,TP,TN,FP,FN,ABSTAIN,ABSTAIN_UNNECESSARY,WRONG_DECISION,NO_SA,N/A,ERROR,detection_rate,false_alarm_rate,accuracy_decidable
+"KVM run 20261212-1704-52, Delivery v2 tool, one evaluation per case",6,12,0,0,3,0,0,1,1,0,1.000,0.000,1.000
+"benchmark runs, delivered tool (600 establishments + 20 rekeys)",300,320,0,0,0,0,0,0,0,0,1.000,0.000,1.000
+"CHILD rekey series during the overlap, tool at the I07 commit",0,10,0,0,0,0,0,0,0,0,,0.000,1.000
+archived before the KVM evidence run (vm1-vm2 and first KVM test),2,1,0,0,1,0,0,0,0,0,1.000,0.000,1.000
+delivered tool replayed on bench captures,0,0,0,2,0,1,0,0,0,0,0.000,,0.000

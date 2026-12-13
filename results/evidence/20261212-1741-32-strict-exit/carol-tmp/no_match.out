@@ -1,0 +1,6 @@
+exit=4
+--- stdout
+No active IKE SAs found for connection 'nosuch'.
+
+JSON report written to: /tmp/pqc-strict-exit-19_o9wu0/no_match.json
+--- stderr

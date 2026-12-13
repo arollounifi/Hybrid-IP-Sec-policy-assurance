@@ -28,3 +28,19 @@ class ViciClient:
             decode_value(sa)
             for sa in self.session.list_sas()
         ]
+
+    def list_conns(self):
+        return [
+            decode_value(conn)
+            for conn in self.session.list_conns()
+        ]
+
+    def list_certs(self):
+        # End-entity X.509 certificates only. "data" is DER: keep it as bytes.
+        return [
+            {
+                key: value if key == "data" else decode_value(value)
+                for key, value in cert.items()
+            }
+            for cert in self.session.list_certs({"type": "X509", "flag": "NONE"})
+        ]

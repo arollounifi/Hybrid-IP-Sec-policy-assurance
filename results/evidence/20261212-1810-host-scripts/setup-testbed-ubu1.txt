@@ -1,0 +1,22 @@
+$ sh scripts/setup-testbed.sh ~/strongswan-6.0.4   (on ubu1, 2026-12-12T18:14:24+01:00)
+
+== 1. Host packages
+all installed
+
+== 2. strongSwan 6.0.4 checkout (/home/rdubu/strongswan-6.0.4)
+exists
+HEAD f79504994ae210904f5517abe195cccfa44843ba
+
+== 3. Scenario patch
+already applied
+19 scenarios
+
+== 4. KVM images
+base, root and guest images exist: make-testing skipped
+
+== 5. Guests and one scenario
+guests running
+results: /srv/strongswan-testing/testresults/20261212-1814-24
+
+Bench ready: ikev2/rw-pqc-audit-hybrid passed (/srv/strongswan-testing/testresults/20261212-1814-24/ikev2/rw-pqc-audit-hybrid/console.log).
+exit=0

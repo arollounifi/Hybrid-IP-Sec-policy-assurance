@@ -1,0 +1,22 @@
+# zz-i12-race: rw-mlkem-child-rekey with its checks after "swanctl --rekey --child home"
+# replaced by race-probe.sh (same folder), 15 runs on ubu1.
+#   immediate = the delivered check: list-sas right after the rekey command
+#   old_child = state of the old CHILD_SA in that immediate listing
+#   waited    = the new check: wait-rekeyed-child.sh (polls up to 10 s), wait_ms its run time
+# Result: the delivered check would have failed 4/15 (old CHILD_SA still REKEYING);
+# the waiting check matched 15/15, within 223 ms.
+20261212-1832-33 RACEPROBE immediate=match old_child=DELETED waited=match wait_ms=62
+20261212-1832-40 RACEPROBE immediate=match old_child=DELETED waited=match wait_ms=98
+20261212-1832-45 RACEPROBE immediate=match old_child=DELETED waited=match wait_ms=84
+20261212-1832-52 RACEPROBE immediate=nomatch old_child=REKEYING waited=match wait_ms=222
+20261212-1832-56 RACEPROBE immediate=nomatch old_child=REKEYING waited=match wait_ms=70
+20261212-1832-59 RACEPROBE immediate=match old_child=DELETING waited=match wait_ms=103
+20261212-1833-03 RACEPROBE immediate=nomatch old_child=REKEYING waited=match wait_ms=223
+20261212-1833-07 RACEPROBE immediate=match old_child=DELETED waited=match wait_ms=70
+20261212-1833-14 RACEPROBE immediate=match old_child=DELETED waited=match wait_ms=67
+20261212-1833-18 RACEPROBE immediate=match old_child=DELETED waited=match wait_ms=64
+20261212-1833-25 RACEPROBE immediate=match old_child=DELETED waited=match wait_ms=68
+20261212-1833-29 RACEPROBE immediate=match old_child=DELETED waited=match wait_ms=75
+20261212-1833-33 RACEPROBE immediate=match old_child=DELETED waited=match wait_ms=67
+20261212-1833-36 RACEPROBE immediate=match old_child=DELETED waited=match wait_ms=68
+20261212-1833-43 RACEPROBE immediate=nomatch old_child=REKEYING waited=match wait_ms=73

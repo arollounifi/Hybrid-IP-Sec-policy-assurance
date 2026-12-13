@@ -1,0 +1,63 @@
+PRE-TEST
+
+moon# iptables-restore < /etc/iptables.rules
+
+carol# iptables-restore < /etc/iptables.rules
+
+moon# systemctl start strongswan
+
+carol# systemctl start strongswan
+
+moon# expect-connection rw
+
+carol# expect-connection home
+
+carol# swanctl --initiate --child home 2> /dev/null
+[IKE] initiating IKE_SA home[1] to 192.168.0.1
+[ENC] generating IKE_SA_INIT request 0 [ SA KE No N(NATD_S_IP) N(NATD_D_IP) N(FRAG_SUP) N(HASH_ALG) N(REDIR_SUP) N(IKE_INT_SUP) ]
+[NET] sending packet: from 192.168.0.100[500] to 192.168.0.1[500] (248 bytes)
+[NET] received packet: from 192.168.0.1[500] to 192.168.0.100[500] (36 bytes)
+[ENC] parsed IKE_SA_INIT response 0 [ N(NO_PROP) ]
+[IKE] received NO_PROPOSAL_CHOSEN notify error
+
+
+TEST
+
+carol# cat /var/log/daemon.log | grep 'received NO_PROPOSAL_CHOSEN notify error' [YES]
+Dec 11 15:34:35 carol charon-systemd: 14[IKE] received NO_PROPOSAL_CHOSEN notify error
+
+moon# cat /var/log/daemon.log | grep 'received proposals unacceptable' [YES]
+Dec 11 15:34:34 moon charon-systemd: 09[IKE] received proposals unacceptable
+
+moon# cat /var/log/daemon.log | grep 'generating IKE_SA_INIT response 0 .*N(NO_PROP)' [YES]
+Dec 11 15:34:34 moon charon-systemd: 09[ENC] generating IKE_SA_INIT response 0 [ N(NO_PROP) ]
+
+carol# swanctl --list-sas --raw 2> /dev/null | grep 'home.*state=ESTABLISHED' [NO]
+
+moon# swanctl --list-sas --raw 2> /dev/null | grep 'rw.*state=ESTABLISHED' [NO]
+
+carol# sh /etc/pqc-audit/run-audit-no-sa.sh | grep 'PQC_AUDIT_NO_SA' [YES]
+PQC_AUDIT_NO_SA
+
+alice# ping -c 1 -W 1 192.168.0.100 | grep '64 bytes from 192.168.0.100: icmp_.eq=1' [NO]
+
+moon# killall tcpdump
+
+moon# cat /tmp/tcpdump.log | grep 'IP carol.strongswan.org > moon.strongswan.org: ESP' [NO]
+
+moon# cat /tmp/tcpdump.log | grep 'IP moon.strongswan.org > carol.strongswan.org: ESP' [NO]
+
+
+POST-TEST
+
+carol# swanctl --terminate --ike home
+terminate failed: no matching SAs to terminate found
+
+carol# systemctl stop strongswan
+
+moon# systemctl stop strongswan
+
+moon# iptables-restore < /etc/iptables.flush
+
+carol# iptables-restore < /etc/iptables.flush
+

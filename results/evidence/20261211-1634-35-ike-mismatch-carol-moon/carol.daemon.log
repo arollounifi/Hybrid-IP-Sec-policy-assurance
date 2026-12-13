@@ -1,0 +1,29 @@
+Dec 11 15:34:35 carol systemd[1]: Starting strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using swanctl...
+Dec 11 15:34:35 carol charon-systemd: 00[DMN] Starting charon-systemd IKE daemon (strongSwan 6.0.4, Linux 6.18.0, x86_64)
+Dec 11 15:34:35 carol charon-systemd: 00[LIB] providers loaded by OpenSSL: legacy default
+Dec 11 15:34:35 carol charon-systemd: 00[LIB] loaded plugins: charon-systemd nonce pem pkcs1 ml openssl revocation constraints pubkey curl kernel-netlink socket-default updown vici
+Dec 11 15:34:35 carol charon-systemd: 00[JOB] spawning 16 worker threads
+Dec 11 15:34:35 carol charon-systemd: 11[CFG] loaded certificate 'C=CH, O=strongSwan Project, OU=Research, CN=carol@strongswan.org'
+Dec 11 15:34:35 carol charon-systemd: 09[CFG] loaded certificate 'C=CH, O=strongSwan Project, CN=strongSwan Root CA'
+Dec 11 15:34:35 carol charon-systemd: 12[CFG] loaded RSA private key
+Dec 11 15:34:35 carol charon-systemd: 12[CFG] added vici connection: home
+Dec 11 15:34:35 carol swanctl[2523]: loaded certificate from '/etc/swanctl/x509/carolCert.pem'
+Dec 11 15:34:35 carol swanctl[2523]: loaded certificate from '/etc/swanctl/x509ca/strongswanCert.pem'
+Dec 11 15:34:35 carol swanctl[2523]: loaded RSA key from '/etc/swanctl/rsa/carolKey.pem'
+Dec 11 15:34:35 carol swanctl[2523]: no authorities found, 0 unloaded
+Dec 11 15:34:35 carol swanctl[2523]: no pools found, 0 unloaded
+Dec 11 15:34:35 carol swanctl[2523]: loaded connection 'home'
+Dec 11 15:34:35 carol swanctl[2523]: successfully loaded 1 connections, 0 unloaded
+Dec 11 15:34:35 carol systemd[1]: Started strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using swanctl.
+Dec 11 15:34:35 carol charon-systemd: 09[CFG] vici initiate CHILD_SA 'home'
+Dec 11 15:34:35 carol charon-systemd: 08[IKE] initiating IKE_SA home[1] to 192.168.0.1
+Dec 11 15:34:35 carol charon-systemd: 08[ENC] generating IKE_SA_INIT request 0 [ SA KE No N(NATD_S_IP) N(NATD_D_IP) N(FRAG_SUP) N(HASH_ALG) N(REDIR_SUP) N(IKE_INT_SUP) ]
+Dec 11 15:34:35 carol charon-systemd: 08[NET] sending packet: from 192.168.0.100[500] to 192.168.0.1[500] (248 bytes)
+Dec 11 15:34:35 carol charon-systemd: 14[NET] received packet: from 192.168.0.1[500] to 192.168.0.100[500] (36 bytes)
+Dec 11 15:34:35 carol charon-systemd: 14[ENC] parsed IKE_SA_INIT response 0 [ N(NO_PROP) ]
+Dec 11 15:34:35 carol charon-systemd: 14[IKE] received NO_PROPOSAL_CHOSEN notify error
+Dec 11 15:34:38 carol charon-systemd: 06[CFG] vici terminate IKE_SA 'home'
+Dec 11 15:34:38 carol charon-systemd: 00[DMN] SIGTERM received, shutting down
+Dec 11 15:34:38 carol systemd[1]: Stopping strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using swanctl...
+Dec 11 15:34:38 carol systemd[1]: strongswan.service: Deactivated successfully.
+Dec 11 15:34:38 carol systemd[1]: Stopped strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using swanctl.

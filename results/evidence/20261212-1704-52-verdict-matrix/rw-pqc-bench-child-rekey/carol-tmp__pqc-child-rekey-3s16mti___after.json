@@ -1,0 +1,171 @@
+{
+  "tool": "pqc-audit",
+  "tool_version": "0.2.0.dev0",
+  "tool_source_sha256": "96eea4be2c1bc9988ed6d6ad8c6e0b8a5c932f8887bed4f18e7ac65a3a334931",
+  "generated_at": "2026-12-12T16:07:37Z",
+  "policy": {
+    "path": "/etc/pqc-audit/policies/hybrid-child-required.json",
+    "sha256": "680c93cc0e7c07f858dc2a43383595630556a9b11091e9c64c74fccf58bb37af"
+  },
+  "connection_filter": null,
+  "reports": [
+    {
+      "ike_sa": {
+        "name": "home",
+        "unique_id": "1",
+        "version": "2",
+        "state": "ESTABLISHED",
+        "local_host": "192.168.0.100",
+        "remote_host": "192.168.0.1",
+        "local_id": "carol@strongswan.org",
+        "remote_id": "moon.strongswan.org",
+        "encryption_algorithm": "AES_GCM_16",
+        "encryption_key_size": 256,
+        "prf_algorithm": "PRF_HMAC_SHA2_384",
+        "initial_key_exchange": "CURVE_25519",
+        "additional_key_exchanges": [
+          "ML_KEM_768"
+        ],
+        "initiator_spi": "f79464b9938e233b",
+        "responder_spi": "4b4dac06de0b4111",
+        "established_seconds": 9,
+        "children": [
+          {
+            "name": "home",
+            "unique_id": "2",
+            "state": "INSTALLED",
+            "protocol": "ESP",
+            "mode": "TUNNEL",
+            "encryption_algorithm": "AES_GCM_16",
+            "encryption_key_size": 256,
+            "initial_key_exchange": "CURVE_25519",
+            "additional_key_exchanges": [
+              "ML_KEM_768"
+            ],
+            "spi_in": "ced648ac",
+            "spi_out": "c6e10187",
+            "bytes_in": 0,
+            "bytes_out": 0,
+            "packets_in": 0,
+            "packets_out": 0,
+            "local_ts": [
+              "192.168.0.100/32"
+            ],
+            "remote_ts": [
+              "10.1.0.0/16"
+            ],
+            "install_time": 5
+          }
+        ]
+      },
+      "policy_evaluation": {
+        "checks": [
+          {
+            "property": "Initial key exchange",
+            "expected": "CURVE_25519",
+            "observed": "CURVE_25519",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "Additional key exchange",
+            "expected": "ML_KEM_768",
+            "observed": "ML_KEM_768",
+            "verdict": "PASS",
+            "reason": "Required additional key exchange was negotiated."
+          },
+          {
+            "property": "IKE encryption",
+            "expected": "AES_GCM_16",
+            "observed": "AES_GCM_16",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "IKE encryption key size",
+            "expected": "256",
+            "observed": "256",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "ESP encryption",
+            "expected": "AES_GCM_16",
+            "observed": "AES_GCM_16",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "ESP encryption key size",
+            "expected": "256",
+            "observed": "256",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "CHILD initial key exchange",
+            "expected": "CURVE_25519",
+            "observed": "CURVE_25519",
+            "verdict": "PASS",
+            "reason": "Observed value matches the required policy."
+          },
+          {
+            "property": "CHILD additional key exchange",
+            "expected": "ML_KEM_768",
+            "observed": "ML_KEM_768",
+            "verdict": "PASS",
+            "reason": "Required additional key exchange was negotiated."
+          }
+        ],
+        "overall_verdict": "PASS",
+        "evaluated_child_id": "2",
+        "child_stage": "created_later",
+        "child_stage_basis": "VICI timers: IKE SA established 9 s ago, CHILD SA created 5 s ago (install-time, tolerance 2 s). VICI does not report which exchange created the CHILD SA.",
+        "child_selection": "1 CHILD SA listed (#2 INSTALLED); evaluated #2, the newest in use."
+      },
+      "authentication": {
+        "local": {
+          "identity": "carol@strongswan.org",
+          "configured_classes": [
+            "public key"
+          ],
+          "certificate": {
+            "subject": "C=CH, O=strongSwan Project, OU=Research, CN=carol@strongswan.org",
+            "issuer": "C=CH, O=strongSwan Project, CN=strongSwan Root CA",
+            "subject_alt_names": [
+              "carol@strongswan.org"
+            ],
+            "public_key": "RSA",
+            "key_bits": 3072,
+            "signature_algorithm": "sha256WithRSAEncryption",
+            "post_quantum": false
+          },
+          "certificate_source": "list-conns (configured certificate)"
+        },
+        "remote": {
+          "identity": "moon.strongswan.org",
+          "configured_classes": [
+            "public key"
+          ],
+          "certificate": {
+            "subject": "C=CH, O=strongSwan Project, CN=moon.strongswan.org",
+            "issuer": "C=CH, O=strongSwan Project, CN=strongSwan Root CA",
+            "subject_alt_names": [
+              "moon.strongswan.org"
+            ],
+            "public_key": "RSA",
+            "key_bits": 3072,
+            "signature_algorithm": "sha256WithRSAEncryption",
+            "post_quantum": false
+          },
+          "certificate_source": "list-certs (matched by identity)"
+        },
+        "post_quantum": false,
+        "limitations": [
+          "VICI list-sas (strongSwan 6.0.4) does not report the authentication method or signature scheme used in IKE_AUTH; it is visible only in the charon log ('authentication of ... with <scheme> successful').",
+          "VICI does not link certificates to an SA: the remote certificate is the certificate from list-certs whose subject or subjectAltName matches the negotiated remote identity."
+        ]
+      }
+    }
+  ]
+}

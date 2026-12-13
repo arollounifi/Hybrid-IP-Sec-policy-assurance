@@ -2,6 +2,8 @@ import json
 from dataclasses import dataclass
 from typing import Optional
 
+from pqc_audit.policy import IKE_IN_USE_STATES
+
 
 @dataclass
 class LifecycleComparison:
@@ -34,8 +36,27 @@ class LifecycleComparison:
     lifecycle_event: str
     policy_preserved: bool
 
+    old_state: Optional[str] = None
+    new_state: Optional[str] = None
 
-def load_audit_report(path):
+
+def _unique_id(report):
+    try:
+        return int(report["ike_sa"]["unique_id"])
+    except (TypeError, ValueError):
+        return -1
+
+
+def load_audit_report(path, connection=None):
+    """Return the report of the IKE SA in use in an audit file.
+
+    In use means ESTABLISHED or REKEYING, as in pqc-audit's overall result.
+    During an IKE rekey the initiator lists the old IKE SA alone, REKEYING,
+    for ~50 ms: it is still the SA in use, so it is compared. The replaced SA
+    (REKEYED, DELETING) is skipped wherever it is listed. Several SAs in use
+    for the same peer (make-before-break reauthentication): the newest one,
+    by unique id (one counter in the daemon).
+    """
     with open(path, "r", encoding="utf-8") as file:
         data = json.load(file)
 
@@ -44,7 +65,38 @@ def load_audit_report(path):
     if not reports:
         raise ValueError(f"No audit reports found in {path}")
 
-    return reports[0]
+    scope = f" for connection '{connection}'" if connection else ""
+    listed = ", ".join(
+        f"{r['ike_sa']['name']}#{r['ike_sa']['unique_id']} {r['ike_sa']['state']}"
+        for r in reports
+    )
+
+    in_use = [
+        report for report in reports
+        if report["ike_sa"]["state"] in IKE_IN_USE_STATES
+        and (connection is None or report["ike_sa"]["name"] == connection)
+    ]
+
+    if not in_use:
+        raise ValueError(
+            f"{path}: no IKE SA in use ({' or '.join(IKE_IN_USE_STATES)}){scope} "
+            f"(listed: {listed}); during a rekey, take the report again"
+        )
+
+    names = sorted({report["ike_sa"]["name"] for report in in_use})
+    if len(names) > 1:
+        raise ValueError(
+            f"{path}: IKE SAs in use for several connections {names}; use --connection"
+        )
+
+    peers = sorted({report["ike_sa"]["remote_id"] for report in in_use}, key=str)
+    if len(peers) > 1:
+        raise ValueError(
+            f"{path}: connection '{names[0]}' has IKE SAs in use with "
+            f"{len(peers)} peers {peers}; the comparison needs one peer"
+        )
+
+    return max(in_use, key=_unique_id)
 
 
 def compare_lifecycle(before, after):
@@ -144,4 +196,7 @@ def compare_lifecycle(before, after):
 
         lifecycle_event=lifecycle_event,
         policy_preserved=policy_preserved,
+
+        old_state=old_sa.get("state"),
+        new_state=new_sa.get("state"),
     )

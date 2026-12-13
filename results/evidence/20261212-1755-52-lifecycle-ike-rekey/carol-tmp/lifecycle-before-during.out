@@ -1,0 +1,31 @@
+exit=0
+--- stdout
+
+============================================================
+PQC-AUDIT — LIFECYCLE COMPARISON
+============================================================
+
+Connection       : home
+
+IKE association
+  Unique ID      : 1 -> 1
+  State          : ESTABLISHED -> REKEYING
+  Initiator SPI  : b8d63bc3ad61a893 -> b8d63bc3ad61a893
+  Responder SPI  : dd8cad229914be75 -> dd8cad229914be75
+
+Key establishment
+  Initial KE     : CURVE_25519 -> CURVE_25519
+  Additional KE  : ['ML_KEM_768'] -> ['ML_KEM_768']
+
+CHILD associations
+  CHILD IDs      : ['1'] -> ['1']
+  CHILD SPIs     : [('c6c6867e', 'c2ee1799')] -> [('c6c6867e', 'c2ee1799')]
+
+Policy
+  Verdict        : PASS -> PASS
+
+------------------------------------------------------------
+LIFECYCLE EVENT: NO_CHANGE
+POLICY PRESERVED: YES
+------------------------------------------------------------
+--- stderr

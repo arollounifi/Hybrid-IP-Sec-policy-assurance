@@ -1,0 +1,10 @@
+rw: IKEv2, no reauthentication, rekeying every 14400s
+  local:  192.168.0.1[500]
+  remote: %any[500]
+  local public key authentication:
+    id: moon.strongswan.org
+    certs: C=CH, O=strongSwan Project, CN=moon.strongswan.org
+  remote public key authentication:
+  net: TUNNEL, rekeying every 3600s
+    local:  10.1.0.0/16
+    remote: dynamic

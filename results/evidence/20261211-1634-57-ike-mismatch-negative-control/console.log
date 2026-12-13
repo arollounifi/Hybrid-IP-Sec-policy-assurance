@@ -1,0 +1,212 @@
+PRE-TEST
+
+moon# iptables-restore < /etc/iptables.rules
+
+carol# iptables-restore < /etc/iptables.rules
+
+moon# systemctl start strongswan
+
+carol# systemctl start strongswan
+
+moon# expect-connection rw
+
+carol# expect-connection home
+
+carol# swanctl --initiate --child home 2> /dev/null
+[IKE] initiating IKE_SA home[1] to 192.168.0.1
+[ENC] generating IKE_SA_INIT request 0 [ SA KE No N(NATD_S_IP) N(NATD_D_IP) N(FRAG_SUP) N(HASH_ALG) N(REDIR_SUP) N(IKE_INT_SUP) ]
+[NET] sending packet: from 192.168.0.100[500] to 192.168.0.1[500] (248 bytes)
+[NET] received packet: from 192.168.0.1[500] to 192.168.0.100[500] (281 bytes)
+[ENC] parsed IKE_SA_INIT response 0 [ SA KE No N(NATD_S_IP) N(NATD_D_IP) CERTREQ N(FRAG_SUP) N(HASH_ALG) N(CHDLESS_SUP) N(IKE_INT_SUP) N(MULT_AUTH) ]
+[CFG] selected proposal: IKE:AES_GCM_16_256/PRF_HMAC_SHA2_384/CURVE_25519/KE1_ML_KEM_768
+[IKE] received cert request for "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+[ENC] generating IKE_INTERMEDIATE request 1 [ KE ]
+[ENC] splitting IKE message (1249 bytes) into 2 fragments
+[ENC] generating IKE_INTERMEDIATE request 1 [ EF(1/2) ]
+[ENC] generating IKE_INTERMEDIATE request 1 [ EF(2/2) ]
+[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (1248 bytes)
+[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (66 bytes)
+[NET] received packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (1153 bytes)
+[ENC] parsed IKE_INTERMEDIATE response 1 [ KE ]
+[IKE] sending cert request for "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+[IKE] authentication of 'carol@strongswan.org' (myself) with RSA_EMSA_PSS_SHA2_256_SALT_32 successful
+[IKE] sending end entity cert "C=CH, O=strongSwan Project, OU=Research, CN=carol@strongswan.org"
+[IKE] establishing CHILD_SA home{1}
+[ENC] generating IKE_AUTH request 2 [ IDi CERT N(INIT_CONTACT) CERTREQ IDr AUTH SA TSi TSr N(MOBIKE_SUP) N(ADD_6_ADDR) N(MULT_AUTH) N(EAP_ONLY) N(MSG_ID_SYN_SUP) ]
+[ENC] splitting IKE message (1935 bytes) into 2 fragments
+[ENC] generating IKE_AUTH request 2 [ EF(1/2) ]
+[ENC] generating IKE_AUTH request 2 [ EF(2/2) ]
+[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (1248 bytes)
+[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (752 bytes)
+[NET] received packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (1248 bytes)
+[ENC] parsed IKE_AUTH response 2 [ EF(1/2) ]
+[ENC] received fragment #1 of 2, waiting for complete IKE message
+[NET] received packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (682 bytes)
+[ENC] parsed IKE_AUTH response 2 [ EF(2/2) ]
+[ENC] received fragment #2 of 2, reassembled fragmented IKE message (1865 bytes)
+[ENC] parsed IKE_AUTH response 2 [ IDr CERT AUTH SA TSi TSr N(MOBIKE_SUP) N(ADD_4_ADDR) N(ADD_6_ADDR) N(ADD_6_ADDR) ]
+[IKE] received end entity cert "C=CH, O=strongSwan Project, CN=moon.strongswan.org"
+[CFG]   using certificate "C=CH, O=strongSwan Project, CN=moon.strongswan.org"
+[CFG]   using trusted ca certificate "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+[CFG]   reached self-signed root ca with a path length of 0
+[CFG] checking certificate status of "C=CH, O=strongSwan Project, CN=moon.strongswan.org"
+[CFG]   fetching crl from 'http://crl.strongswan.org/strongswan.crl' ...
+[CFG]   using trusted certificate "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+[CFG]   crl correctly signed by "C=CH, O=strongSwan Project, CN=strongSwan Root CA"
+[CFG]   crl is stale: since Nov 27 14:23:55 2026
+[CFG] certificate status is unknown, crl is stale
+[IKE] authentication of 'moon.strongswan.org' with RSA_EMSA_PSS_SHA2_256_SALT_32 successful
+[IKE] peer supports MOBIKE
+[IKE] IKE_SA home[1] established between 192.168.0.100[carol@strongswan.org]...192.168.0.1[moon.strongswan.org]
+[IKE] scheduling rekeying in 14107s
+[IKE] maximum IKE_SA lifetime 15547s
+[CFG] selected proposal: ESP:AES_GCM_16_256/NO_EXT_SEQ
+[IKE] CHILD_SA home{1} established with SPIs ce681bd2_i cc49f581_o and TS 192.168.0.100/32 === 10.1.0.0/16
+initiate completed successfully
+
+
+TEST
+
+~~~~~~~ FAIL ~~~~~~~
+carol# cat /var/log/daemon.log | grep 'received NO_PROPOSAL_CHOSEN notify error' [YES]
+~~ output ~~~~~~~~~~
+Dec 11 15:34:57 carol systemd[1]: Starting strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using swanctl...
+Dec 11 15:34:57 carol charon-systemd: 00[DMN] Starting charon-systemd IKE daemon (strongSwan 6.0.4, Linux 6.18.0, x86_64)
+Dec 11 15:34:57 carol charon-systemd: 00[LIB] providers loaded by OpenSSL: legacy default
+Dec 11 15:34:57 carol charon-systemd: 00[LIB] loaded plugins: charon-systemd nonce pem pkcs1 ml openssl revocation constraints pubkey curl kernel-netlink socket-default updown vici
+Dec 11 15:34:57 carol charon-systemd: 00[JOB] spawning 16 worker threads
+Dec 11 15:34:57 carol charon-systemd: 08[CFG] loaded certificate 'C=CH, O=strongSwan Project, OU=Research, CN=carol@strongswan.org'
+Dec 11 15:34:57 carol charon-systemd: 09[CFG] loaded certificate 'C=CH, O=strongSwan Project, CN=strongSwan Root CA'
+Dec 11 15:34:57 carol charon-systemd: 05[CFG] loaded RSA private key
+Dec 11 15:34:57 carol charon-systemd: 05[CFG] added vici connection: home
+Dec 11 15:34:57 carol swanctl[2678]: loaded certificate from '/etc/swanctl/x509/carolCert.pem'
+~~~~~~~~~~~~~~~~~~~~
+
+~~~~~~~ FAIL ~~~~~~~
+moon# cat /var/log/daemon.log | grep 'received proposals unacceptable' [YES]
+~~ output ~~~~~~~~~~
+Dec 11 15:34:55 moon systemd[1]: Starting strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using swanctl...
+Dec 11 15:34:55 moon charon-systemd: 00[DMN] Starting charon-systemd IKE daemon (strongSwan 6.0.4, Linux 6.18.0, x86_64)
+Dec 11 15:34:55 moon charon-systemd: 00[LIB] providers loaded by OpenSSL: legacy default
+Dec 11 15:34:55 moon charon-systemd: 00[LIB] loaded plugins: charon-systemd nonce pem pkcs1 ml openssl revocation constraints pubkey curl kernel-netlink socket-default updown vici
+Dec 11 15:34:55 moon charon-systemd: 00[JOB] spawning 16 worker threads
+Dec 11 15:34:55 moon charon-systemd: 06[CFG] loaded certificate 'C=CH, O=strongSwan Project, CN=moon.strongswan.org'
+Dec 11 15:34:55 moon charon-systemd: 10[CFG] loaded certificate 'C=CH, O=strongSwan Project, CN=strongSwan Root CA'
+Dec 11 15:34:55 moon charon-systemd: 14[CFG] loaded RSA private key
+Dec 11 15:34:56 moon charon-systemd: 06[CFG] added vici connection: rw
+Dec 11 15:34:56 moon swanctl[3301]: loaded certificate from '/etc/swanctl/x509/moonCert.pem'
+~~~~~~~~~~~~~~~~~~~~
+
+~~~~~~~ FAIL ~~~~~~~
+moon# cat /var/log/daemon.log | grep 'generating IKE_SA_INIT response 0 .*N(NO_PROP)' [YES]
+~~ output ~~~~~~~~~~
+Dec 11 15:34:55 moon systemd[1]: Starting strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using swanctl...
+Dec 11 15:34:55 moon charon-systemd: 00[DMN] Starting charon-systemd IKE daemon (strongSwan 6.0.4, Linux 6.18.0, x86_64)
+Dec 11 15:34:55 moon charon-systemd: 00[LIB] providers loaded by OpenSSL: legacy default
+Dec 11 15:34:55 moon charon-systemd: 00[LIB] loaded plugins: charon-systemd nonce pem pkcs1 ml openssl revocation constraints pubkey curl kernel-netlink socket-default updown vici
+Dec 11 15:34:55 moon charon-systemd: 00[JOB] spawning 16 worker threads
+Dec 11 15:34:55 moon charon-systemd: 06[CFG] loaded certificate 'C=CH, O=strongSwan Project, CN=moon.strongswan.org'
+Dec 11 15:34:55 moon charon-systemd: 10[CFG] loaded certificate 'C=CH, O=strongSwan Project, CN=strongSwan Root CA'
+Dec 11 15:34:55 moon charon-systemd: 14[CFG] loaded RSA private key
+Dec 11 15:34:56 moon charon-systemd: 06[CFG] added vici connection: rw
+Dec 11 15:34:56 moon swanctl[3301]: loaded certificate from '/etc/swanctl/x509/moonCert.pem'
+~~~~~~~~~~~~~~~~~~~~
+
+~~~~~~~ FAIL ~~~~~~~
+carol# swanctl --list-sas --raw 2> /dev/null | grep 'home.*state=ESTABLISHED' [NO]
+list-sa event {home {uniqueid=1 version=2 state=ESTABLISHED local-host=192.168.0.100 local-port=4500 local-id=carol@strongswan.org remote-host=192.168.0.1 remote-port=4500 remote-id=moon.strongswan.org initiator=yes initiator-spi=5a1087aa8ac1ac5c responder-spi=224fe40a8e782ebe encr-alg=AES_GCM_16 encr-keysize=256 prf-alg=PRF_HMAC_SHA2_384 dh-group=CURVE_25519 ake1=ML_KEM_768 established=0 rekey-time=14107 child-sas {home-1 {name=home uniqueid=1 reqid=1 state=INSTALLED mode=TUNNEL protocol=ESP spi-in=ce681bd2 spi-out=cc49f581 encr-alg=AES_GCM_16 encr-keysize=256 bytes-in=0 packets-in=0 bytes-out=0 packets-out=0 rekey-time=3246 life-time=3960 install-time=0 local-ts=[192.168.0.100/32] remote-ts=[10.1.0.0/16]}}}}
+~~ output ~~~~~~~~~~
+list-sa event {home {uniqueid=1 version=2 state=ESTABLISHED local-host=192.168.0.100 local-port=4500 local-id=carol@strongswan.org remote-host=192.168.0.1 remote-port=4500 remote-id=moon.strongswan.org initiator=yes initiator-spi=5a1087aa8ac1ac5c responder-spi=224fe40a8e782ebe encr-alg=AES_GCM_16 encr-keysize=256 prf-alg=PRF_HMAC_SHA2_384 dh-group=CURVE_25519 ake1=ML_KEM_768 established=0 rekey-time=14107 child-sas {home-1 {name=home uniqueid=1 reqid=1 state=INSTALLED mode=TUNNEL protocol=ESP spi-in=ce681bd2 spi-out=cc49f581 encr-alg=AES_GCM_16 encr-keysize=256 bytes-in=0 packets-in=0 bytes-out=0 packets-out=0 rekey-time=3246 life-time=3960 install-time=0 local-ts=[192.168.0.100/32] remote-ts=[10.1.0.0/16]}}}}
+list-sas reply {}
+~~~~~~~~~~~~~~~~~~~~
+
+~~~~~~~ FAIL ~~~~~~~
+moon# swanctl --list-sas --raw 2> /dev/null | grep 'rw.*state=ESTABLISHED' [NO]
+list-sa event {rw {uniqueid=1 version=2 state=ESTABLISHED local-host=192.168.0.1 local-port=4500 local-id=moon.strongswan.org remote-host=192.168.0.100 remote-port=4500 remote-id=carol@strongswan.org initiator-spi=5a1087aa8ac1ac5c responder-spi=224fe40a8e782ebe encr-alg=AES_GCM_16 encr-keysize=256 prf-alg=PRF_HMAC_SHA2_384 dh-group=CURVE_25519 ake1=ML_KEM_768 established=1 rekey-time=13499 child-sas {net-1 {name=net uniqueid=1 reqid=1 state=INSTALLED mode=TUNNEL protocol=ESP spi-in=cc49f581 spi-out=ce681bd2 encr-alg=AES_GCM_16 encr-keysize=256 bytes-in=0 packets-in=0 bytes-out=0 packets-out=0 rekey-time=3502 life-time=3959 install-time=1 local-ts=[10.1.0.0/16] remote-ts=[192.168.0.100/32]}}}}
+~~ output ~~~~~~~~~~
+list-sa event {rw {uniqueid=1 version=2 state=ESTABLISHED local-host=192.168.0.1 local-port=4500 local-id=moon.strongswan.org remote-host=192.168.0.100 remote-port=4500 remote-id=carol@strongswan.org initiator-spi=5a1087aa8ac1ac5c responder-spi=224fe40a8e782ebe encr-alg=AES_GCM_16 encr-keysize=256 prf-alg=PRF_HMAC_SHA2_384 dh-group=CURVE_25519 ake1=ML_KEM_768 established=1 rekey-time=13499 child-sas {net-1 {name=net uniqueid=1 reqid=1 state=INSTALLED mode=TUNNEL protocol=ESP spi-in=cc49f581 spi-out=ce681bd2 encr-alg=AES_GCM_16 encr-keysize=256 bytes-in=0 packets-in=0 bytes-out=0 packets-out=0 rekey-time=3502 life-time=3959 install-time=1 local-ts=[10.1.0.0/16] remote-ts=[192.168.0.100/32]}}}}
+list-sas reply {}
+~~~~~~~~~~~~~~~~~~~~
+
+~~~~~~~ FAIL ~~~~~~~
+carol# sh /etc/pqc-audit/run-audit-no-sa.sh | grep 'PQC_AUDIT_NO_SA' [YES]
+~~ output ~~~~~~~~~~
+
+============================================================
+PQC-AUDIT — IKE SA #1 (home)
+============================================================
+
+Initial key exchange
+  Expected : CURVE_25519
+  Observed : CURVE_25519
+  Verdict  : PASS
+  Reason   : Observed value matches the required policy.
+~~~~~~~~~~~~~~~~~~~~
+
+~~~~~~~ FAIL ~~~~~~~
+alice# ping -c 1 -W 1 192.168.0.100 | grep '64 bytes from 192.168.0.100: icmp_.eq=1' [NO]
+64 bytes from 192.168.0.100: icmp_seq=1 ttl=63 time=1.44 ms
+~~ output ~~~~~~~~~~
+PING 192.168.0.100 (192.168.0.100) 56(84) bytes of data.
+64 bytes from 192.168.0.100: icmp_seq=1 ttl=63 time=1.44 ms
+
+--- 192.168.0.100 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 1.443/1.443/1.443/0.000 ms
+~~~~~~~~~~~~~~~~~~~~
+
+moon# killall tcpdump
+
+~~~~~~~ FAIL ~~~~~~~
+moon# cat /tmp/tcpdump.log | grep 'IP carol.strongswan.org > moon.strongswan.org: ESP' [NO]
+15:34:57.508682 IP carol.strongswan.org > moon.strongswan.org: ESP(spi=0xcc49f581,seq=0x1), length 120
+~~ output ~~~~~~~~~~
+15:34:55.617327 STP 802.1d, Config, Flags [none], bridge-id 8000.52:54:00:97:f9:fd.8004, length 35
+15:34:56.745367 IP carol.strongswan.org.isakmp > moon.strongswan.org.isakmp: isakmp: parent_sa ikev2_init[I]
+15:34:56.767725 IP moon.strongswan.org.isakmp > carol.strongswan.org.isakmp: isakmp: parent_sa ikev2_init[R]
+15:34:56.794963 IP carol.strongswan.org.ipsec-nat-t > moon.strongswan.org.ipsec-nat-t: NONESP-encap: isakmp: child_sa  #43[I]
+15:34:56.795118 IP carol.strongswan.org.ipsec-nat-t > moon.strongswan.org.ipsec-nat-t: NONESP-encap: isakmp: child_sa  #43[I]
+15:34:56.817357 IP moon.strongswan.org.ipsec-nat-t > carol.strongswan.org.ipsec-nat-t: NONESP-encap: isakmp: child_sa  #43[R]
+15:34:56.836974 IP carol.strongswan.org.ipsec-nat-t > moon.strongswan.org.ipsec-nat-t: NONESP-encap: isakmp: child_sa  ikev2_auth[I]
+15:34:56.837132 IP carol.strongswan.org.ipsec-nat-t > moon.strongswan.org.ipsec-nat-t: NONESP-encap: isakmp: child_sa  ikev2_auth[I]
+15:34:56.874263 IP moon.strongswan.org.52666 > winnetou.strongswan.org.http: Flags [S], seq 2315092763, win 64240, options [mss 1460,sackOK,TS val 3988434122 ecr 0,nop,wscale 7], length 0
+15:34:56.874893 IP winnetou.strongswan.org.http > moon.strongswan.org.52666: Flags [S.], seq 856418483, ack 2315092764, win 65160, options [mss 1460,sackOK,TS val 1196912277 ecr 3988434122,nop,wscale 7], length 0
+~~~~~~~~~~~~~~~~~~~~
+
+~~~~~~~ FAIL ~~~~~~~
+moon# cat /tmp/tcpdump.log | grep 'IP moon.strongswan.org > carol.strongswan.org: ESP' [NO]
+15:34:57.507957 IP moon.strongswan.org > carol.strongswan.org: ESP(spi=0xce681bd2,seq=0x1), length 120
+~~ output ~~~~~~~~~~
+15:34:55.617327 STP 802.1d, Config, Flags [none], bridge-id 8000.52:54:00:97:f9:fd.8004, length 35
+15:34:56.745367 IP carol.strongswan.org.isakmp > moon.strongswan.org.isakmp: isakmp: parent_sa ikev2_init[I]
+15:34:56.767725 IP moon.strongswan.org.isakmp > carol.strongswan.org.isakmp: isakmp: parent_sa ikev2_init[R]
+15:34:56.794963 IP carol.strongswan.org.ipsec-nat-t > moon.strongswan.org.ipsec-nat-t: NONESP-encap: isakmp: child_sa  #43[I]
+15:34:56.795118 IP carol.strongswan.org.ipsec-nat-t > moon.strongswan.org.ipsec-nat-t: NONESP-encap: isakmp: child_sa  #43[I]
+15:34:56.817357 IP moon.strongswan.org.ipsec-nat-t > carol.strongswan.org.ipsec-nat-t: NONESP-encap: isakmp: child_sa  #43[R]
+15:34:56.836974 IP carol.strongswan.org.ipsec-nat-t > moon.strongswan.org.ipsec-nat-t: NONESP-encap: isakmp: child_sa  ikev2_auth[I]
+15:34:56.837132 IP carol.strongswan.org.ipsec-nat-t > moon.strongswan.org.ipsec-nat-t: NONESP-encap: isakmp: child_sa  ikev2_auth[I]
+15:34:56.874263 IP moon.strongswan.org.52666 > winnetou.strongswan.org.http: Flags [S], seq 2315092763, win 64240, options [mss 1460,sackOK,TS val 3988434122 ecr 0,nop,wscale 7], length 0
+15:34:56.874893 IP winnetou.strongswan.org.http > moon.strongswan.org.52666: Flags [S.], seq 856418483, ack 2315092764, win 65160, options [mss 1460,sackOK,TS val 1196912277 ecr 3988434122,nop,wscale 7], length 0
+~~~~~~~~~~~~~~~~~~~~
+
+
+POST-TEST
+
+carol# swanctl --terminate --ike home
+[IKE] deleting IKE_SA home[1] between 192.168.0.100[carol@strongswan.org]...192.168.0.1[moon.strongswan.org]
+[IKE] sending DELETE for IKE_SA home[1]
+[ENC] generating INFORMATIONAL request 3 [ D ]
+[NET] sending packet: from 192.168.0.100[4500] to 192.168.0.1[4500] (65 bytes)
+[NET] received packet: from 192.168.0.1[4500] to 192.168.0.100[4500] (57 bytes)
+[ENC] parsed INFORMATIONAL response 3 [ ]
+[IKE] IKE_SA deleted
+terminate completed successfully
+
+carol# systemctl stop strongswan
+
+moon# systemctl stop strongswan
+
+moon# iptables-restore < /etc/iptables.flush
+
+carol# iptables-restore < /etc/iptables.flush
+

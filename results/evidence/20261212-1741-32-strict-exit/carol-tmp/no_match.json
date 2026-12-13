@@ -1,0 +1,14 @@
+{
+  "tool": "pqc-audit",
+  "tool_version": "0.2.0.dev0",
+  "tool_source_sha256": "938df8f3905cd253dd4425ca888c81071eae9607ac2b33a7bf628c135d7dd37d",
+  "generated_at": "2026-12-12T16:41:33Z",
+  "policy": {
+    "path": "/etc/pqc-audit/policies/hybrid-required.json",
+    "sha256": "3e0b571baa574cda7e5e60044a12f910a03be0902e3df77891163a92cfdd5206"
+  },
+  "connection_filter": "nosuch",
+  "overall_verdict": null,
+  "ike_sas_in_use": 0,
+  "reports": []
+}
